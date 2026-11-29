@@ -53,6 +53,11 @@ li.donei .txt{text-decoration:line-through;color:var(--muted)}
 .disc{color:var(--muted);font-size:13px;margin:8px 4px 0;text-align:center}
 .export{margin:32px 0 0;text-align:center;color:var(--muted);font-size:15px}
 .link{background:none;border:0;color:var(--teal);font:inherit;text-decoration:underline;padding:4px 6px;border-radius:6px}
+.site{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px}
+.site a{color:var(--muted);padding:4px 2px}
+.site a:hover{color:var(--ink)}
+.site p{margin:8px 0 0}
+.disc a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.shop{transition:none}.shop:hover{transform:none}}
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:28px;color:var(--muted);font-size:15px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
@@ -87,7 +92,7 @@ li.donei .txt{text-decoration:line-through;color:var(--muted)}
     <span><b>Need something to finish that to-do?</b><span class="sub">Grab it on Amazon and cross it off.</span></span>
     <span class="go2" aria-hidden="true">Shop →</span>
   </a>
-  <p class="disc">Enjoy Amazon’s great selection and service. As an Amazon Associate we earn a small commission on qualifying purchases, at no extra cost to you. It helps keep this site running and free.</p>
+  <p class="disc">Enjoy Amazon’s great selection and service. As an Amazon Associate we earn a small commission on qualifying purchases, at no extra cost to you. It helps keep this site running and free. <a href="legal.html#disclosure">Learn more</a></p>
 
   <h2>Done</h2>
   <p class="hint" id="done"></p>
@@ -95,6 +100,12 @@ li.donei .txt{text-decoration:line-through;color:var(--muted)}
   <div class="foot"><span></span><button class="ghost" id="clear" type="button" hidden>Clear all done</button></div>
 
   <p class="export">Download all items: <button class="link" id="csv" type="button">CSV</button> · <button class="link" id="pdf" type="button">PDF</button></p>
+
+  <footer class="site">
+    <nav aria-label="Legal"><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#disclosure">Affiliate disclosure</a> · <a href="legal.html#contact">Contact</a></nav>
+    <p>Your tasks stay in your browser and are never sent to us.</p>
+    <p>© 2026 1Web1Site</p>
+  </footer>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
