@@ -65,6 +65,17 @@ li.donei .txt{text-decoration:line-through;color:var(--muted)}
 .disc{color:var(--muted);font-size:13px;margin:8px 4px 0;text-align:center}
 .export{margin:32px 0 0;text-align:center;color:var(--muted);font-size:15px}
 .link{background:none;border:0;color:var(--teal);font:inherit;text-decoration:underline;padding:4px 6px;border-radius:6px}
+.grip{flex:none;color:var(--muted);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-size:18px;line-height:1;padding:8px 2px}
+.grip:hover{color:var(--ink)}
+.ghost{position:fixed;z-index:60;pointer-events:none;margin:0;opacity:.95;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+li.lifted{opacity:.35}
+li.drop-before,li.drop-after{position:relative}
+li.drop-before::before,li.drop-after::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--teal)}
+li.drop-before::before{top:-7px}
+li.drop-after::after{bottom:-7px}
+ul.dropping{outline:2px dashed var(--teal);outline-offset:5px;border-radius:14px}
+body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+body.dragging #donelist:empty::after{content:"Drop here to mark done";display:flex;align-items:center;justify-content:center;min-height:56px;color:var(--muted);font-size:15px;border:2px dashed var(--line);border-radius:14px}
 h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
 .about{margin-top:44px}
 .about p{color:var(--muted);font-size:16px;margin:0 0 10px}
@@ -95,12 +106,12 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
   </div>
 
   <h2>Today</h2>
-  <p class="hint">Three at most. That’s the whole day.</p>
-  <ul id="today"></ul>
+  <p class="hint">Three at most. That’s the whole day. Drag ⋮⋮ to reorder.</p>
+  <ul id="today" data-zone="today"></ul>
 
   <h2>Inbox</h2>
-  <p class="hint">Everything you’ve captured. Move up to three to Today.</p>
-  <ul id="inbox"></ul>
+  <p class="hint">Everything you’ve captured. Tap Today or drag ⋮⋮ to move a task up.</p>
+  <ul id="inbox" data-zone="inbox"></ul>
 
   <a class="shop" href="https://www.amazon.com/?tag=10e68e-20" target="_blank" rel="noopener sponsored nofollow">
     <span class="ico" aria-hidden="true">
@@ -113,7 +124,7 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
 
   <h2>Done</h2>
   <p class="hint" id="done"></p>
-  <ul id="donelist"></ul>
+  <ul id="donelist" data-zone="done"></ul>
   <div class="foot"><span></span><button class="ghost" id="clear" type="button" hidden>Clear all done</button></div>
 
   <p class="export">Download all items: <button class="link" id="csv" type="button">CSV</button> · <button class="link" id="pdf" type="button">PDF</button></p>
@@ -203,7 +214,7 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
     for(var i=0;i<MAX;i++){
       var li;
       if(td[i]){
-        var t=td[i];li=el('li','today');
+        var t=td[i];li=el('li','today');li.dataset.id=t.id;li.appendChild(grip());
         li.appendChild(btn('check','', 'Mark done: '+t.text, (function(id){return function(){move(id,'done')}})(t.id)));
         li.appendChild(body(t,'Added '+fmt(t.created)+(t.edited?' · edited '+fmt(t.edited):'')));
         li.appendChild(btn('ghost','✎','Edit: '+t.text,(function(id){return function(){editing=id;render()}})(t.id)));
@@ -214,7 +225,7 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
     var ib=tasks.filter(function(x){return x.status==='inbox'});
     if(!ib.length){var li2=el('li','empty','');li2.style.cssText='border:0;background:none;padding:8px 2px;min-height:0';li2.textContent='Nothing waiting. Capture the next thought above.';il.appendChild(li2)}
     ib.forEach(function(t){
-      var li=el('li');
+      var li=el('li');li.dataset.id=t.id;li.appendChild(grip());
       li.appendChild(body(t,'Added '+fmt(t.created)+(t.edited?' · edited '+fmt(t.edited):'')));
       li.appendChild(btn('ghost','✎','Edit: '+t.text,function(){editing=t.id;render()}));
       li.appendChild(btn('pill','Today','Move to Today: '+t.text,function(){move(t.id,'today')}));
@@ -255,6 +266,113 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
         r.start();
       }catch(err){mic.classList.remove('on');toast('Voice isn’t available here. Type instead.')}
     });
+  }
+
+  /* ---- Drag and drop (mouse and touch) ---- */
+  function placeTask(id,zone,beforeId){
+    var t=find(id); if(!t)return false;
+    if(zone==='done'){
+      if(t.status!=='done'){t.status='done';t.doneAt=Date.now()}
+      return true;
+    }
+    if(zone==='today'&&t.status!=='today'&&count('today')>=MAX){toast('Today is full. Finish one or send one back.');return false}
+    tasks=tasks.filter(function(x){return x.id!==id});
+    t.status=zone;
+    var idx=-1;
+    if(beforeId){idx=tasks.findIndex(function(x){return x.id===beforeId})}
+    if(idx<0){
+      tasks.forEach(function(x,i){if(x.status===zone)idx=i});
+      idx=idx<0?tasks.length:idx+1;
+    }
+    tasks.splice(idx,0,t);
+    return true;
+  }
+
+  var drag=null, scrollT=null;
+  function grip(){
+    var g=el('span','grip','⋮⋮');
+    g.setAttribute('aria-hidden','true');g.title='Drag to move';
+    g.addEventListener('pointerdown',startDrag);
+    return g;
+  }
+  function startDrag(e){
+    if(editing||(e.button!=null&&e.button!==0))return;
+    var li=e.currentTarget.closest('li[data-id]'); if(!li)return;
+    e.preventDefault();
+    var r=li.getBoundingClientRect();
+    drag={id:li.dataset.id,li:li,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,offX:e.clientX-r.left,offY:e.clientY-r.top,w:r.width,ghost:null,zone:null,before:null};
+    if(e.currentTarget.setPointerCapture){try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}}
+    document.addEventListener('pointermove',onMove);
+    document.addEventListener('pointerup',onUp);
+    document.addEventListener('pointercancel',endDrag);
+    document.addEventListener('keydown',onKey);
+  }
+  function onMove(e){
+    if(!drag)return;
+    drag.x=e.clientX;drag.y=e.clientY;
+    if(!drag.ghost){
+      if(Math.abs(e.clientX-drag.x0)+Math.abs(e.clientY-drag.y0)<6)return;
+      var g=drag.li.cloneNode(true);
+      g.removeAttribute('data-id');g.classList.add('ghost');g.style.width=drag.w+'px';
+      document.body.appendChild(g);
+      drag.ghost=g;drag.li.classList.add('lifted');document.body.classList.add('dragging');
+      scrollT=setInterval(autoScroll,16);
+    }
+    drag.ghost.style.left=(e.clientX-drag.offX)+'px';
+    drag.ghost.style.top=(e.clientY-drag.offY)+'px';
+    updateTarget();
+  }
+  function autoScroll(){
+    if(!drag)return;
+    var h=window.innerHeight;
+    if(drag.y<80)window.scrollBy(0,-14);else if(drag.y>h-80)window.scrollBy(0,14);
+    updateTarget();
+  }
+  function clearMarks(){
+    document.querySelectorAll('.dropping,.drop-before,.drop-after').forEach(function(n){n.classList.remove('dropping','drop-before','drop-after')});
+  }
+  function updateTarget(){
+    clearMarks();
+    drag.zone=null;drag.before=null;
+    var zs=document.querySelectorAll('ul[data-zone]'),x=drag.x,y=drag.y;
+    for(var i=0;i<zs.length;i++){
+      var r=zs[i].getBoundingClientRect();
+      if(y>=r.top-24&&y<=r.bottom+24&&x>=r.left-24&&x<=r.right+24){
+        drag.zone=zs[i].dataset.zone;zs[i].classList.add('dropping');
+        if(drag.zone!=='done'){
+          var items=[].slice.call(zs[i].querySelectorAll('li[data-id]')).filter(function(n){return n!==drag.li});
+          var before=null;
+          for(var k=0;k<items.length;k++){
+            var b=items[k].getBoundingClientRect();
+            if(y<b.top+b.height/2){before=items[k];break}
+          }
+          if(before){drag.before=before.dataset.id;before.classList.add('drop-before')}
+          else if(items.length){items[items.length-1].classList.add('drop-after')}
+        }
+        break;
+      }
+    }
+  }
+  function onUp(){
+    if(!drag)return;
+    var d=drag,ok=false;
+    if(d.ghost&&d.zone)ok=placeTask(d.id,d.zone,d.before);
+    endDrag();
+    if(ok){save();render();if(d.zone==='done')toast('Marked done')}
+  }
+  function onKey(e){if(e.key==='Escape')endDrag()}
+  function endDrag(){
+    if(!drag)return;
+    clearInterval(scrollT);scrollT=null;
+    if(drag.ghost)drag.ghost.remove();
+    drag.li.classList.remove('lifted');
+    document.body.classList.remove('dragging');
+    clearMarks();
+    document.removeEventListener('pointermove',onMove);
+    document.removeEventListener('pointerup',onUp);
+    document.removeEventListener('pointercancel',endDrag);
+    document.removeEventListener('keydown',onKey);
+    drag=null;
   }
 
   /* ---- Export ---- */
