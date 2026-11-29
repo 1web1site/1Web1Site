@@ -51,6 +51,8 @@ li.donei .txt{text-decoration:line-through;color:var(--muted)}
 .shop .sub{font-size:15px}
 .shop .go2{margin-left:auto;font-weight:700;white-space:nowrap}
 .disc{color:var(--muted);font-size:13px;margin:8px 4px 0;text-align:center}
+.export{margin:32px 0 0;text-align:center;color:var(--muted);font-size:15px}
+.link{background:none;border:0;color:var(--teal);font:inherit;text-decoration:underline;padding:4px 6px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.shop{transition:none}.shop:hover{transform:none}}
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:28px;color:var(--muted);font-size:15px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
@@ -91,6 +93,8 @@ li.donei .txt{text-decoration:line-through;color:var(--muted)}
   <p class="hint" id="done"></p>
   <ul id="donelist"></ul>
   <div class="foot"><span></span><button class="ghost" id="clear" type="button" hidden>Clear all done</button></div>
+
+  <p class="export">Download all items: <button class="link" id="csv" type="button">CSV</button> · <button class="link" id="pdf" type="button">PDF</button></p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -216,6 +220,64 @@ li.donei .txt{text-decoration:line-through;color:var(--muted)}
       }catch(err){mic.classList.remove('on');toast('Voice isn’t available here. Type instead.')}
     });
   }
+
+  /* ---- Export ---- */
+  function stamp(ts){if(!ts)return '';var d=new Date(ts);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function download(name,type,data){
+    var b=new Blob([data],{type:type}),u=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(u)},1000);
+  }
+  function cell(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+  var ORDER={today:0,inbox:1,done:2}, LABEL={today:'Today',inbox:'Inbox',done:'Done'};
+
+  function exportCsv(){
+    if(!tasks.length){toast('Nothing to download yet.');return}
+    var rows=[['Status','Task','Added','Edited','Done']];
+    tasks.slice().sort(function(a,b){return ORDER[a.status]-ORDER[b.status]}).forEach(function(t){
+      rows.push([LABEL[t.status],t.text,stamp(t.created),stamp(t.edited),stamp(t.doneAt)]);
+    });
+    download('catch-tasks.csv','text/csv;charset=utf-8','\ufeff'+rows.map(function(r){return r.map(cell).join(',')}).join('\r\n'));
+  }
+
+  function buildPdf(){
+    var J=window.jspdf&&window.jspdf.jsPDF;
+    if(!J){toast('Could not load the PDF tool. Try CSV.');return}
+    var d=new J({unit:'pt',format:'letter'}),W=d.internal.pageSize.getWidth(),H=d.internal.pageSize.getHeight(),m=54,y=m,w=W-2*m;
+    var clean=function(s){return String(s).replace(/[^\x20-\x7E\u00A0-\u00FF\u2018\u2019\u201C\u201D\u2013\u2014\u2022\u2026]/g,'?')};
+    var need=function(h){if(y+h>H-m){d.addPage();y=m}};
+    d.setFont('helvetica','bold');d.setFontSize(20);d.setTextColor(20);d.text('Catch: my tasks',m,y);y+=22;
+    d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(110);d.text('Exported '+stamp(Date.now()),m,y);y+=26;
+    ['today','inbox','done'].forEach(function(s){
+      var list=tasks.filter(function(t){return t.status===s});
+      need(44);d.setFont('helvetica','bold');d.setFontSize(14);d.setTextColor(20);d.text(LABEL[s]+' ('+list.length+')',m,y);y+=18;
+      if(!list.length){d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(110);d.text('None',m,y);y+=20}
+      list.forEach(function(t){
+        var lines=d.splitTextToSize(clean(t.text),w-18);
+        need(lines.length*14+20);
+        d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(20);d.setLineWidth(.6);
+        d.rect(m,y-9,9,9);
+        if(s==='done'){d.line(m+1.5,y-4,m+4,y-1.5);d.line(m+4,y-1.5,m+8,y-8)}
+        d.text(lines,m+18,y);y+=lines.length*14;
+        var meta='Added '+stamp(t.created)+(t.edited?'  |  Edited '+stamp(t.edited):'')+(t.doneAt?'  |  Done '+stamp(t.doneAt):'');
+        d.setFontSize(9);d.setTextColor(120);d.text(meta,m+18,y);y+=18;
+      });
+      y+=10;
+    });
+    d.save('catch-tasks.pdf');
+  }
+  function exportPdf(){
+    if(!tasks.length){toast('Nothing to download yet.');return}
+    if(window.jspdf){buildPdf();return}
+    toast('Preparing PDF…');
+    var s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    s.onload=buildPdf;
+    s.onerror=function(){toast('Could not load the PDF tool. Try CSV.')};
+    document.head.appendChild(s);
+  }
+  $('#csv').addEventListener('click',exportCsv);
+  $('#pdf').addEventListener('click',exportPdf);
 
   load();render();
 })();
