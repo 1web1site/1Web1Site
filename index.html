@@ -39,7 +39,11 @@ li .t{flex:1;overflow-wrap:anywhere}
 .empty{color:var(--muted);font-size:15px;padding:8px 2px}
 .intro{margin:0 0 16px;color:var(--muted);font-size:16px}
 .intro strong{color:var(--ink)}
-li.donei .t{text-decoration:line-through;color:var(--muted)}
+li .t{min-width:0}
+.t .txt{display:block}
+.date{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+li.donei .txt{text-decoration:line-through;color:var(--muted)}
+.edit{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--teal);border-radius:8px;padding:6px 8px}
 .shop{display:flex;align-items:center;gap:14px;margin-top:40px;padding:16px;border-radius:18px;background:linear-gradient(135deg,var(--sun),color-mix(in srgb,var(--sun) 55%,var(--surface)));color:var(--sun-ink);text-decoration:none;transition:transform .15s}
 .shop:hover{transform:translateY(-2px)}
 .shop .ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--sun-ink);color:var(--sun);display:grid;place-items:center}
@@ -74,11 +78,6 @@ li.donei .t{text-decoration:line-through;color:var(--muted)}
   <p class="hint">Everything you’ve captured. Move up to three to Today.</p>
   <ul id="inbox"></ul>
 
-  <h2>Done</h2>
-  <p class="hint" id="done"></p>
-  <ul id="donelist"></ul>
-  <div class="foot"><span></span><button class="ghost" id="clear" type="button" hidden>Clear all done</button></div>
-
   <a class="shop" href="https://www.amazon.com/?tag=10e68e-20" target="_blank" rel="noopener sponsored nofollow">
     <span class="ico" aria-hidden="true">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -86,7 +85,12 @@ li.donei .t{text-decoration:line-through;color:var(--muted)}
     <span><b>Need something to finish that to-do?</b><span class="sub">Grab it on Amazon and cross it off.</span></span>
     <span class="go2" aria-hidden="true">Shop →</span>
   </a>
-  <p class="disc">As an Amazon Associate I earn from qualifying purchases.</p>
+  <p class="disc">Enjoy Amazon’s great selection and service. As an Amazon Associate we earn a small commission on qualifying purchases, at no extra cost to you. It helps keep this site running and free.</p>
+
+  <h2>Done</h2>
+  <p class="hint" id="done"></p>
+  <ul id="donelist"></ul>
+  <div class="foot"><span></span><button class="ghost" id="clear" type="button" hidden>Clear all done</button></div>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -121,6 +125,38 @@ li.donei .t{text-decoration:line-through;color:var(--muted)}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   function btn(cls,txt,label,fn){var b=el('button',cls,txt);b.type='button';if(label)b.setAttribute('aria-label',label);b.addEventListener('click',fn);return b}
 
+  var editing=null, focusEl=null;
+  function fmt(ts){
+    if(!ts)return '';
+    var d=new Date(ts),n=new Date(),y=new Date(n);y.setDate(n.getDate()-1);
+    if(d.toDateString()===n.toDateString())return 'today';
+    if(d.toDateString()===y.toDateString())return 'yesterday';
+    return d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+  }
+  function body(t,meta){
+    var w=el('span','t');
+    if(editing===t.id){
+      var inp=el('input','edit');inp.type='text';inp.value=t.text;inp.setAttribute('aria-label','Edit task');
+      var fin=false;
+      var finish=function(ok){
+        if(fin)return;fin=true;
+        var v=inp.value.trim();editing=null;
+        if(ok&&v&&v!==t.text){t.text=v;t.edited=Date.now();save()}
+        render();
+      };
+      inp.addEventListener('keydown',function(e){
+        if(e.key==='Enter'){e.preventDefault();finish(true)}
+        else if(e.key==='Escape'){finish(false)}
+      });
+      inp.addEventListener('blur',function(){finish(true)});
+      w.appendChild(inp);focusEl=inp;
+    } else {
+      w.appendChild(el('span','txt',t.text));
+    }
+    w.appendChild(el('small','date',meta));
+    return w;
+  }
+
   function render(){
     var tl=$('#today'),il=$('#inbox');tl.innerHTML='';il.innerHTML='';
     var td=tasks.filter(function(x){return x.status==='today'});
@@ -129,7 +165,8 @@ li.donei .t{text-decoration:line-through;color:var(--muted)}
       if(td[i]){
         var t=td[i];li=el('li','today');
         li.appendChild(btn('check','', 'Mark done: '+t.text, (function(id){return function(){move(id,'done')}})(t.id)));
-        li.appendChild(el('span','t',t.text));
+        li.appendChild(body(t,'Added '+fmt(t.created)+(t.edited?' · edited '+fmt(t.edited):'')));
+        li.appendChild(btn('ghost','✎','Edit: '+t.text,(function(id){return function(){editing=id;render()}})(t.id)));
         li.appendChild(btn('ghost','Back','Send back to inbox: '+t.text,(function(id){return function(){move(id,'inbox')}})(t.id)));
       } else { li=el('li','slot','Open slot'); }
       tl.appendChild(li);
@@ -138,7 +175,8 @@ li.donei .t{text-decoration:line-through;color:var(--muted)}
     if(!ib.length){var li2=el('li','empty','');li2.style.cssText='border:0;background:none;padding:8px 2px;min-height:0';li2.textContent='Nothing waiting. Capture the next thought above.';il.appendChild(li2)}
     ib.forEach(function(t){
       var li=el('li');
-      li.appendChild(el('span','t',t.text));
+      li.appendChild(body(t,'Added '+fmt(t.created)+(t.edited?' · edited '+fmt(t.edited):'')));
+      li.appendChild(btn('ghost','✎','Edit: '+t.text,function(){editing=t.id;render()}));
       li.appendChild(btn('pill','Today','Move to Today: '+t.text,function(){move(t.id,'today')}));
       li.appendChild(btn('ghost','×','Delete: '+t.text,function(){del(t.id)}));
       il.appendChild(li);
@@ -149,12 +187,13 @@ li.donei .t{text-decoration:line-through;color:var(--muted)}
     $('#done').textContent=done.length?('Finished today: '+n+'. All time: '+done.length+'.'):'Nothing finished yet. Completed tasks show up here.';
     done.forEach(function(t){
       var li=el('li','donei');
-      li.appendChild(el('span','t',t.text));
+      li.appendChild(body(t,'Done '+fmt(t.doneAt)));
       li.appendChild(btn('ghost','Undo','Move back: '+t.text,function(){move(t.id,count('today')<MAX?'today':'inbox')}));
       li.appendChild(btn('ghost','×','Delete: '+t.text,function(){del(t.id)}));
       dl.appendChild(li);
     });
     $('#clear').hidden=!done.length;
+    if(focusEl){var f=focusEl;focusEl=null;f.focus();f.select()}
   }
 
   var input=$('#in');
