@@ -40,6 +40,14 @@ li .t{flex:1;overflow-wrap:anywhere}
 .intro{margin:0 0 16px;color:var(--muted);font-size:16px}
 .intro strong{color:var(--ink)}
 li.donei .t{text-decoration:line-through;color:var(--muted)}
+.shop{display:flex;align-items:center;gap:14px;margin-top:40px;padding:16px;border-radius:18px;background:linear-gradient(135deg,var(--sun),color-mix(in srgb,var(--sun) 55%,var(--surface)));color:var(--sun-ink);text-decoration:none;transition:transform .15s}
+.shop:hover{transform:translateY(-2px)}
+.shop .ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--sun-ink);color:var(--sun);display:grid;place-items:center}
+.shop b{display:block;font-size:18px;line-height:1.25}
+.shop .sub{font-size:15px}
+.shop .go2{margin-left:auto;font-weight:700;white-space:nowrap}
+.disc{color:var(--muted);font-size:13px;margin:8px 4px 0;text-align:center}
+@media (prefers-reduced-motion:reduce){.shop{transition:none}.shop:hover{transform:none}}
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:28px;color:var(--muted);font-size:15px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
@@ -70,6 +78,15 @@ li.donei .t{text-decoration:line-through;color:var(--muted)}
   <p class="hint" id="done"></p>
   <ul id="donelist"></ul>
   <div class="foot"><span></span><button class="ghost" id="clear" type="button" hidden>Clear all done</button></div>
+
+  <a class="shop" href="https://www.amazon.com/?tag=10e68e-20" target="_blank" rel="noopener sponsored nofollow">
+    <span class="ico" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </span>
+    <span><b>Need something to finish that to-do?</b><span class="sub">Grab it on Amazon and cross it off.</span></span>
+    <span class="go2" aria-hidden="true">Shop →</span>
+  </a>
+  <p class="disc">As an Amazon Associate I earn from qualifying purchases.</p>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
