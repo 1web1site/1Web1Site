@@ -69,7 +69,7 @@ li.donei .txt{text-decoration:line-through;color:var(--muted)}
 .grip:hover{color:var(--ink)}
 .check.on{background:var(--teal);color:var(--teal-ink);font-size:16px;font-weight:700;line-height:1;display:grid;place-items:center}
 .check.on:hover{background:var(--teal);opacity:.8}
-.ghost{position:fixed;z-index:60;pointer-events:none;margin:0;opacity:.95;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.dragghost{position:fixed;z-index:60;pointer-events:none;margin:0;opacity:.95;box-shadow:0 10px 30px rgba(0,0,0,.28)}
 li.lifted{opacity:.35}
 li.drop-before,li.drop-after{position:relative}
 li.drop-before::before,li.drop-after::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--teal)}
@@ -301,6 +301,7 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
   }
 
   var drag=null, scrollT=null;
+  window.addEventListener('blur',function(){endDrag()});
   function grip(){
     var g=el('span','grip','⋮⋮');
     g.setAttribute('aria-hidden','true');g.title='Drag to move';
@@ -308,9 +309,10 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
     return g;
   }
   function startDrag(e){
-    if(editing||(e.button!=null&&e.button!==0))return;
+    if(editing||e.isPrimary===false||(e.button!=null&&e.button!==0))return;
     var li=e.currentTarget.closest('li[data-id]'); if(!li)return;
     e.preventDefault();
+    endDrag();
     var r=li.getBoundingClientRect();
     drag={id:li.dataset.id,li:li,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,offX:e.clientX-r.left,offY:e.clientY-r.top,w:r.width,ghost:null,zone:null,before:null};
     if(e.currentTarget.setPointerCapture){try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}}
@@ -325,7 +327,7 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
     if(!drag.ghost){
       if(Math.abs(e.clientX-drag.x0)+Math.abs(e.clientY-drag.y0)<6)return;
       var g=drag.li.cloneNode(true);
-      g.removeAttribute('data-id');g.classList.add('ghost');g.style.width=drag.w+'px';
+      g.removeAttribute('data-id');g.classList.add('dragghost');g.style.width=drag.w+'px';
       document.body.appendChild(g);
       drag.ghost=g;drag.li.classList.add('lifted');document.body.classList.add('dragging');
       scrollT=setInterval(autoScroll,16);
@@ -368,7 +370,7 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
   function onUp(){
     if(!drag)return;
     var d=drag,ok=false;
-    if(d.ghost&&d.zone)ok=placeTask(d.id,d.zone,d.before);
+    try{if(d.ghost&&d.zone)ok=placeTask(d.id,d.zone,d.before)}catch(err){ok=false}
     endDrag();
     if(ok){save();render();if(d.zone==='done')toast('Marked done')}
   }
@@ -377,6 +379,7 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
     if(!drag)return;
     clearInterval(scrollT);scrollT=null;
     if(drag.ghost)drag.ghost.remove();
+    document.querySelectorAll('.dragghost').forEach(function(n){n.remove()});
     drag.li.classList.remove('lifted');
     document.body.classList.remove('dragging');
     clearMarks();
