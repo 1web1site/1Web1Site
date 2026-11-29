@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Catch</title>
+<title>Catch: Free Quick-Capture To-Do List | 1Web1Site</title>
+<meta name="description" content="Catch is a free to-do list. Capture any task in one step, then pick just three things for today. No account needed. Your tasks stay in your browser.">
+<link rel="canonical" href="https://www.1web1site.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✅%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="1Web1Site">
+<meta property="og:title" content="Catch: Free Quick-Capture To-Do List">
+<meta property="og:description" content="Capture any task in one step, then pick just three things for today. Free, no account needed.">
+<meta property="og:url" content="https://www.1web1site.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Catch: Free Quick-Capture To-Do List">
+<meta name="twitter:description" content="Capture any task in one step, then pick just three things for today. Free, no account needed.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Catch","url":"https://www.1web1site.com/","description":"A free quick-capture to-do list. Capture tasks in one step and choose up to three for today.","applicationCategory":"ProductivityApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>
 :root{--bg:#edf1f4;--surface:#fff;--ink:#16222e;--muted:#566676;--line:#c5d0d9;--teal:#0f6b6b;--teal-ink:#fff;--sun:#ffd35c;--sun-ink:#3a2e00;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -53,6 +65,10 @@ li.donei .txt{text-decoration:line-through;color:var(--muted)}
 .disc{color:var(--muted);font-size:13px;margin:8px 4px 0;text-align:center}
 .export{margin:32px 0 0;text-align:center;color:var(--muted);font-size:15px}
 .link{background:none;border:0;color:var(--teal);font:inherit;text-decoration:underline;padding:4px 6px;border-radius:6px}
+h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
+.about{margin-top:44px}
+.about p{color:var(--muted);font-size:16px;margin:0 0 10px}
+.about p strong{color:var(--ink)}
 .site{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px}
 .site a{color:var(--muted);padding:4px 2px}
 .site a:hover{color:var(--ink)}
@@ -67,7 +83,8 @@ li.donei .txt{text-decoration:line-through;color:var(--muted)}
 </head>
 <body>
 <main>
-  <p class="intro"><strong>Catch</strong> is a quick-capture to-do list. Type or speak a thought and it goes to your Inbox. Then pick up to three things to do today.</p>
+  <h1 class="brand">Catch</h1>
+  <p class="intro">A free quick-capture to-do list. Type or speak a thought and it goes to your Inbox. Then pick up to three things to do today.</p>
   <label class="cap" for="in">What’s on your mind?</label>
   <div class="capture">
     <input id="in" type="text" placeholder="Type it before it’s gone" autocomplete="off" enterkeyhint="done" autofocus>
@@ -100,6 +117,14 @@ li.donei .txt{text-decoration:line-through;color:var(--muted)}
   <div class="foot"><span></span><button class="ghost" id="clear" type="button" hidden>Clear all done</button></div>
 
   <p class="export">Download all items: <button class="link" id="csv" type="button">CSV</button> · <button class="link" id="pdf" type="button">PDF</button></p>
+
+  <section class="about">
+    <h2>How Catch works</h2>
+    <p><strong>1. Capture.</strong> Write down anything on your mind in one step, by typing or by voice.</p>
+    <p><strong>2. Choose three.</strong> Pick up to three tasks for Today. The limit keeps your day doable.</p>
+    <p><strong>3. Finish and review.</strong> Done tasks stay in a list, and you can download everything as CSV or PDF.</p>
+    <p>Catch is free, needs no account, and is made for anyone who gets overwhelmed by long to-do lists. Your tasks stay in your browser and are never sent to us.</p>
+  </section>
 
   <footer class="site">
     <nav aria-label="Legal"><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#disclosure">Affiliate disclosure</a> · <a href="legal.html#contact">Contact</a></nav>
