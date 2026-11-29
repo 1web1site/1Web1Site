@@ -67,6 +67,8 @@ li.donei .txt{text-decoration:line-through;color:var(--muted)}
 .link{background:none;border:0;color:var(--teal);font:inherit;text-decoration:underline;padding:4px 6px;border-radius:6px}
 .grip{flex:none;color:var(--muted);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-size:18px;line-height:1;padding:8px 2px}
 .grip:hover{color:var(--ink)}
+.check.on{background:var(--teal);color:var(--teal-ink);font-size:16px;font-weight:700;line-height:1;display:grid;place-items:center}
+.check.on:hover{background:var(--teal);opacity:.8}
 .ghost{position:fixed;z-index:60;pointer-events:none;margin:0;opacity:.95;box-shadow:0 10px 30px rgba(0,0,0,.28)}
 li.lifted{opacity:.35}
 li.drop-before,li.drop-after{position:relative}
@@ -168,8 +170,15 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
   function move(id,s){
     var t=find(id); if(!t)return;
     if(s==='today'&&count('today')>=MAX){toast('Today is full. Finish one or send one back.');return}
-    t.status=s; if(s==='done')t.doneAt=Date.now();
+    t.status=s; if(s==='done')t.doneAt=Date.now();else delete t.doneAt;
     save();render();
+  }
+  function restore(id){
+    var t=find(id); if(!t)return;
+    var room=count('today')<MAX;
+    t.status=room?'today':'inbox'; delete t.doneAt;
+    save();render();
+    toast(room?'Moved back to Today':'Today is full. Moved back to Inbox.');
   }
   function del(id){tasks=tasks.filter(function(x){return x.id!==id});save();render()}
 
@@ -235,11 +244,11 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
     var dl=$('#donelist');dl.innerHTML='';
     var done=tasks.filter(function(x){return x.status==='done'}).sort(function(a,b){return (b.doneAt||0)-(a.doneAt||0)});
     var n=done.filter(function(x){return today(x.doneAt)}).length;
-    $('#done').textContent=done.length?('Finished today: '+n+'. All time: '+done.length+'.'):'Nothing finished yet. Completed tasks show up here.';
+    $('#done').textContent=done.length?('Finished today: '+n+'. All time: '+done.length+'. Tap ✓ or drag ⋮⋮ to bring one back.'):'Nothing finished yet. Completed tasks show up here.';
     done.forEach(function(t){
-      var li=el('li','donei');
+      var li=el('li','donei');li.dataset.id=t.id;li.appendChild(grip());
+      li.appendChild(btn('check on','✓','Mark not done: '+t.text,function(){restore(t.id)}));
       li.appendChild(body(t,'Done '+fmt(t.doneAt)));
-      li.appendChild(btn('ghost','Undo','Move back: '+t.text,function(){move(t.id,count('today')<MAX?'today':'inbox')}));
       li.appendChild(btn('ghost','×','Delete: '+t.text,function(){del(t.id)}));
       dl.appendChild(li);
     });
@@ -275,9 +284,12 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
       if(t.status!=='done'){t.status='done';t.doneAt=Date.now()}
       return true;
     }
-    if(zone==='today'&&t.status!=='today'&&count('today')>=MAX){toast('Today is full. Finish one or send one back.');return false}
+    if(zone==='today'&&t.status!=='today'&&count('today')>=MAX){
+      if(t.status==='done'){zone='inbox';beforeId=null;toast('Today is full. Moved to Inbox.')}
+      else{toast('Today is full. Finish one or send one back.');return false}
+    }
     tasks=tasks.filter(function(x){return x.id!==id});
-    t.status=zone;
+    t.status=zone;delete t.doneAt;
     var idx=-1;
     if(beforeId){idx=tasks.findIndex(function(x){return x.id===beforeId})}
     if(idx<0){
