@@ -4,17 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catch: Free Quick-Capture To-Do List | 1Web1Site</title>
-<meta name="description" content="Catch is a free to-do list. Capture any task in one step, then pick just three things for today. No account needed. Your tasks stay in your browser.">
+<meta name="description" content="Less stress. More done. Catch is a free to-do list: capture tasks in one step, then pick three for today. No account needed. Your tasks stay in your browser.">
 <link rel="canonical" href="https://www.1web1site.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✅%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%230F6B6B'/%3E%3Cg transform='translate(-6 0)'%3E%3Crect x='56' y='26' width='18' height='68' rx='9' fill='%23fff'/%3E%3Cpath d='M61 37L43 51' stroke='%23fff' stroke-width='18' stroke-linecap='round'/%3E%3Ccircle cx='91' cy='85' r='9' fill='%23FFD35C'/%3E%3C/g%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1Web1Site">
 <meta property="og:title" content="Catch: Free Quick-Capture To-Do List">
-<meta property="og:description" content="Capture any task in one step, then pick just three things for today. Free, no account needed.">
+<meta property="og:description" content="Less stress. More done. Capture any task in one step, then pick just three things for today. Free, no account needed.">
 <meta property="og:url" content="https://www.1web1site.com/">
+<meta property="og:image" content="https://www.1web1site.com/logo-mark.jpg">
+<meta property="og:image:alt" content="1Web1Site logo: a bold number one with a yellow dot">
+<meta name="twitter:image" content="https://www.1web1site.com/logo-mark.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Catch: Free Quick-Capture To-Do List">
-<meta name="twitter:description" content="Capture any task in one step, then pick just three things for today. Free, no account needed.">
+<meta name="twitter:description" content="Less stress. More done. Capture any task in one step, then pick just three things for today. Free, no account needed.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Catch","url":"https://www.1web1site.com/","description":"A free quick-capture to-do list. Capture tasks in one step and choose up to three for today.","applicationCategory":"ProductivityApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>
 :root{--bg:#edf1f4;--surface:#fff;--ink:#16222e;--muted:#566676;--line:#c5d0d9;--teal:#0f6b6b;--teal-ink:#fff;--sun:#ffd35c;--sun-ink:#3a2e00;
@@ -78,6 +81,8 @@ li.drop-after::after{bottom:-7px}
 ul.dropping{outline:2px dashed var(--teal);outline-offset:5px;border-radius:14px}
 body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 body.dragging #donelist:empty::after{content:"Drop here to mark done";display:flex;align-items:center;justify-content:center;min-height:56px;color:var(--muted);font-size:15px;border:2px dashed var(--line);border-radius:14px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:20px;letter-spacing:-.02em;margin:0 0 18px}
+.logo b{color:var(--teal)}
 h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
 .about{margin-top:44px}
 .about p{color:var(--muted);font-size:16px;margin:0 0 10px}
@@ -96,6 +101,7 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
 </head>
 <body>
 <main>
+  <a class="logo" href="./" aria-label="1Web1Site home"><svg viewBox="0 0 120 120" width="36" height="36" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#0F6B6B"/><g transform="translate(-6 0)"><rect x="56" y="26" width="18" height="68" rx="9" fill="#fff"/><path d="M61 37L43 51" stroke="#fff" stroke-width="18" stroke-linecap="round"/><circle cx="91" cy="85" r="9" fill="#FFD35C"/></g></svg><span><b>1</b>Web<b>1</b>Site</span></a>
   <h1 class="brand">Catch</h1>
   <p class="intro">A free quick-capture to-do list. Type or speak a thought and it goes to your Inbox. Then pick up to three things to do today.</p>
   <label class="cap" for="in">What’s on your mind?</label>
@@ -136,13 +142,13 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
     <p><strong>1. Capture.</strong> Write down anything on your mind in one step, by typing or by voice.</p>
     <p><strong>2. Choose three.</strong> Pick up to three tasks for Today. The limit keeps your day doable.</p>
     <p><strong>3. Finish and review.</strong> Done tasks stay in a list, and you can download everything as CSV or PDF.</p>
-    <p>Catch is free, needs no account, and is made for anyone who gets overwhelmed by long to-do lists. Your tasks stay in your browser and are never sent to us.</p>
+    <p>Catch is the first tool from 1Web1Site, where the goal is less stress and more done. It’s free, needs no account, and is made for anyone who gets overwhelmed by long to-do lists. Your tasks stay in your browser and are never sent to us.</p>
   </section>
 
   <footer class="site">
     <nav aria-label="Legal"><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#disclosure">Affiliate disclosure</a> · <a href="legal.html#contact">Contact</a></nav>
     <p>Your tasks stay in your browser and are never sent to us.</p>
-    <p>© 2026 1Web1Site</p>
+    <p>© 2026 1Web1Site · Less stress. More done.</p>
   </footer>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
