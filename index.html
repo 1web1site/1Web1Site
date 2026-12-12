@@ -25,10 +25,13 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 ui-rounded,"SF Pro Rounded","Avenir Next",Nunito,system-ui,sans-serif}
-main{max-width:520px;margin:0 auto;padding:24px 16px 64px}
+main{max-width:520px;margin:0 auto;padding:24px 16px 48px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-label.cap{display:block;font-size:26px;font-weight:700;letter-spacing:-.01em;margin:8px 0 12px}
+
+h1{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
+.intro{margin:0 0 20px;color:var(--muted);font-size:16px}
+label.cap{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0 0 10px}
 .capture{display:flex;gap:8px;background:var(--surface);border:2px solid var(--teal);border-radius:18px;padding:8px}
 .capture input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:20px;padding:10px 8px}
 .capture input:focus{outline:none}
@@ -37,64 +40,70 @@ label.cap{display:block;font-size:26px;font-weight:700;letter-spacing:-.01em;mar
 .mic{background:transparent;border:0;width:44px;border-radius:12px;display:grid;place-items:center;color:var(--teal)}
 .mic[hidden]{display:none}
 .mic.on{background:var(--sun);color:var(--sun-ink)}
-h2{font-size:20px;margin:36px 0 4px}
+
+h2{font-size:20px;margin:32px 0 4px}
 .hint{color:var(--muted);font-size:15px;margin:0 0 12px}
+h2+ul{margin-top:12px}
+.hint+ul{margin-top:0}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 li{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px}
 li.slot{background:transparent;border:2px dashed var(--line);color:var(--muted);font-size:15px}
-li.today{border:2px solid var(--sun);}
-li .t{flex:1;overflow-wrap:anywhere}
-.check{width:30px;height:30px;border-radius:50%;border:2px solid var(--teal);background:transparent;flex:none}
-.check:hover{background:color-mix(in srgb,var(--teal) 20%,transparent)}
-.pill{background:var(--sun);color:var(--sun-ink);border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
-.ghost{background:transparent;border:0;color:var(--muted);padding:8px;border-radius:8px;font-size:15px}
-.ghost:hover{color:var(--ink)}
-.empty{color:var(--muted);font-size:15px;padding:8px 2px}
-.intro{margin:0 0 16px;color:var(--muted);font-size:16px}
-.intro strong{color:var(--ink)}
-li .t{min-width:0}
-.t .txt{display:block}
+li.today{border:2px solid var(--sun)}
+li.empty{border:0;background:none;padding:8px 2px;min-height:0;color:var(--muted);font-size:15px}
+.t{flex:1;min-width:0;overflow-wrap:anywhere}
+.txt{display:block;width:100%;text-align:left}
+button.txt{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:text}
 .date{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 li.donei .txt{text-decoration:line-through;color:var(--muted)}
 .edit{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--teal);border-radius:8px;padding:6px 8px}
-.shop{display:flex;align-items:center;gap:14px;margin-top:40px;padding:16px;border-radius:18px;background:linear-gradient(135deg,var(--sun),color-mix(in srgb,var(--sun) 55%,var(--surface)));color:var(--sun-ink);text-decoration:none;transition:transform .15s}
-.shop:hover{transform:translateY(-2px)}
-.shop .ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--sun-ink);color:var(--sun);display:grid;place-items:center}
-.shop b{display:block;font-size:18px;line-height:1.25}
-.shop .sub{font-size:15px}
-.shop .go2{margin-left:auto;font-weight:700;white-space:nowrap}
-.disc{color:var(--muted);font-size:13px;margin:8px 4px 0;text-align:center}
-.export{margin:32px 0 0;text-align:center;color:var(--muted);font-size:15px}
-.link{background:none;border:0;color:var(--teal);font:inherit;text-decoration:underline;padding:4px 6px;border-radius:6px}
-.grip{flex:none;color:var(--muted);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-size:18px;line-height:1;padding:8px 2px}
-.grip:hover{color:var(--ink)}
+.check{width:30px;height:30px;border-radius:50%;border:2px solid var(--teal);background:transparent;flex:none}
+.check:hover{background:color-mix(in srgb,var(--teal) 20%,transparent)}
 .check.on{background:var(--teal);color:var(--teal-ink);font-size:16px;font-weight:700;line-height:1;display:grid;place-items:center}
 .check.on:hover{background:var(--teal);opacity:.8}
+.pill{background:var(--sun);color:var(--sun-ink);border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
+.ghost{background:transparent;border:0;color:var(--muted);padding:8px;border-radius:8px;font-size:15px}
+.ghost:hover{color:var(--ink)}
+.link{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;padding:4px 2px;border-radius:6px}
+.link:hover{color:var(--ink)}
+
+li[data-id]{-webkit-touch-callout:none}
+@media (pointer:coarse){li[data-id]{-webkit-user-select:none;user-select:none}.edit{-webkit-user-select:text;user-select:text}}
+.grip{display:flex;align-items:center;flex:none;color:var(--muted);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;padding:12px 6px;margin:-12px 0 -12px -8px}
+.grip:hover{color:var(--ink)}
 .dragghost{position:fixed;z-index:60;pointer-events:none;margin:0;opacity:.95;box-shadow:0 10px 30px rgba(0,0,0,.28)}
 li.lifted{opacity:.35}
 li.drop-before,li.drop-after{position:relative}
 li.drop-before::before,li.drop-after::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--teal)}
 li.drop-before::before{top:-7px}
 li.drop-after::after{bottom:-7px}
-ul.dropping{outline:2px dashed var(--teal);outline-offset:5px;border-radius:14px}
+.dropping{outline:2px dashed var(--teal);outline-offset:5px;border-radius:14px}
 body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
-body.dragging #donelist:empty::after{content:"Drop here to mark done";display:flex;align-items:center;justify-content:center;min-height:56px;color:var(--muted);font-size:15px;border:2px dashed var(--line);border-radius:14px}
-h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
-.about{margin-top:44px;border-top:1px solid var(--line);padding-top:8px}
-.about summary{cursor:pointer;font-size:18px;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:10px 0}
-.about summary::-webkit-details-marker{display:none}
-.about summary::after{content:"+";color:var(--teal);font-size:24px;line-height:1}
-.about[open] summary::after{content:"\2013"}
-.about[open] summary{margin-bottom:6px}
-.about p{color:var(--muted);font-size:16px;margin:0 0 10px}
-.about p strong{color:var(--ink)}
-.site{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px}
+body.dragging #donebox[hidden]{display:block}
+
+.fold{margin-top:32px;border-top:1px solid var(--line);padding-top:4px}
+.fold[hidden]{display:none}
+.fold summary{cursor:pointer;font-size:18px;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+";color:var(--teal);font-size:24px;line-height:1}
+.fold[open] summary::after{content:"\2013"}
+.fold[open] summary{margin-bottom:6px}
+.fold p{color:var(--muted);font-size:16px;margin:0 0 10px}
+.fold p strong{color:var(--ink)}
+.clear{display:block;margin:10px 0 4px auto}
+
+.site{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px}
+.site p{margin:8px 0 0}
 .site a{color:var(--muted);padding:4px 2px}
 .site a:hover{color:var(--ink)}
-.site p{margin:8px 0 0}
-.disc a{color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.shop{transition:none}.shop:hover{transform:none}}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:28px;color:var(--muted);font-size:15px}
+.how{margin:0 0 16px}
+.how summary{display:inline-block;cursor:pointer;list-style:none;color:var(--muted);font-size:14px;text-decoration:underline;padding:4px 2px}
+.how summary::-webkit-details-marker{display:none}
+.how summary:hover{color:var(--ink)}
+.how p{text-align:left;font-size:14px;color:var(--muted);margin:10px 0 0}
+.how strong{color:var(--ink)}
+.site .shop{font-size:15px}
+.site .shop a{color:var(--teal);text-decoration:underline}
+
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
@@ -102,8 +111,9 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
 </head>
 <body>
 <main>
-  <h1 class="brand">Catch</h1>
-  <p class="intro">A free quick-capture to-do list. Type or speak a thought and it goes to your Inbox. Then pick up to three things to do today.</p>
+  <h1>Catch</h1>
+  <p class="intro">A free to-do list. Capture anything, then pick up to three things for today.</p>
+
   <label class="cap" for="in">What’s on your mind?</label>
   <div class="capture">
     <input id="in" type="text" placeholder="Type it before it’s gone" autocomplete="off" enterkeyhint="done" autofocus>
@@ -114,41 +124,29 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
   </div>
 
   <h2>Today</h2>
-  <p class="hint">Three at most. That’s the whole day. Drag ⋮⋮ to reorder.</p>
-  <ul id="today" data-zone="today"></ul>
+  <p class="hint">Three at most. That’s the whole day.</p>
+  <ul id="today"></ul>
 
-  <h2>Inbox</h2>
-  <p class="hint">Everything you’ve captured. Tap Today or drag ⋮⋮ to move a task up.</p>
-  <ul id="inbox" data-zone="inbox"></ul>
+  <h2>Inbox (<span id="inboxcount">0</span>)</h2>
+  <ul id="inbox"></ul>
 
-
-  <h2>Done</h2>
-  <p class="hint" id="done"></p>
-  <ul id="donelist" data-zone="done"></ul>
-  <div class="foot"><span></span><button class="ghost" id="clear" type="button" hidden>Clear all done</button></div>
-
-  <a class="shop" href="https://www.amazon.com/?tag=10e68e-20" target="_blank" rel="noopener sponsored nofollow">
-    <span class="ico" aria-hidden="true">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-    </span>
-    <span><b>Need something to finish that to-do?</b><span class="sub">Grab it on Amazon and cross it off.</span></span>
-    <span class="go2" aria-hidden="true">Shop →</span>
-  </a>
-  <p class="disc">As an Amazon Associate we earn from qualifying purchases, at no extra cost to you. <a href="legal.html#disclosure">Learn more</a></p>
-
-  <p class="export">Download all items: <button class="link" id="csv" type="button">CSV</button> · <button class="link" id="pdf" type="button">PDF</button></p>
-
-  <details class="about">
-    <summary>How Catch works</summary>
-    <p><strong>1. Capture.</strong> Write down anything on your mind in one step, by typing or by voice.</p>
-    <p><strong>2. Choose three.</strong> Pick up to three tasks for Today. The limit keeps your day doable.</p>
-    <p><strong>3. Finish and review.</strong> Done tasks stay in a list, and you can download everything as CSV or PDF.</p>
-    <p>Catch is the first tool from 1Web1Site, where the goal is less stress and more done. It’s free, needs no account, and is made for anyone who gets overwhelmed by long to-do lists. Your tasks stay in your browser and are never sent to us.</p>
+  <details class="fold" id="donebox" hidden>
+    <summary><span>Done (<span id="donecount">0</span>)</span></summary>
+    <ul id="donelist"></ul>
+    <button class="ghost clear" id="clear" type="button">Clear all done</button>
   </details>
 
   <footer class="site">
-    <nav aria-label="Legal"><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#disclosure">Affiliate disclosure</a> · <a href="legal.html#contact">Contact</a></nav>
-    <p>Your tasks stay in your browser and are never sent to us.</p>
+    <details class="how">
+      <summary>How Catch works</summary>
+      <p><strong>1. Capture.</strong> Write down anything on your mind in one step, by typing or by voice. Tap a task’s text to edit it. Drag a tile to reorder it or move it between lists (on a touch screen, press and hold first).</p>
+      <p><strong>2. Choose three.</strong> Pick up to three tasks for Today. The limit keeps your day doable.</p>
+      <p><strong>3. Finish and review.</strong> Done tasks stay in a list, and you can download everything as a CSV.</p>
+      <p>Catch is the first tool from 1Web1Site, where the goal is less stress and more done. It’s free, needs no account, and is made for anyone who gets overwhelmed by long to-do lists. Your tasks stay in your browser and are never sent to us.</p>
+    </details>
+    <p class="shop"><a href="https://www.amazon.com/?tag=10e68e-20" target="_blank" rel="noopener sponsored nofollow">Need something to finish a to-do? Shop on Amazon →</a></p>
+    <p>As an Amazon Associate we earn from qualifying purchases, at no extra cost to you. <a href="legal.html#disclosure">Learn more</a></p>
+    <nav aria-label="Legal" style="margin-top:8px"><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#contact">Contact</a> · <button class="link" id="csv" type="button">Download CSV</button></nav>
     <p>© 2026 1Web1Site · Less stress. More done.</p>
   </footer>
 </main>
@@ -162,7 +160,7 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
   function load(){try{var r=localStorage.getItem(KEY);tasks=r?JSON.parse(r):[]}catch(e){tasks=[]}if(!Array.isArray(tasks))tasks=[]}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(tasks))}catch(e){}}
   function uid(){return Math.random().toString(36).slice(2,10)}
-  function today(t){return new Date(t).toDateString()===new Date().toDateString()}
+  function isToday(t){return new Date(t).toDateString()===new Date().toDateString()}
 
   var tt;
   function toast(m){var el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('show')},2200)}
@@ -194,13 +192,14 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
 
   var editing=null, focusEl=null;
   function fmt(ts){
-    if(!ts)return '';
     var d=new Date(ts),n=new Date(),y=new Date(n);y.setDate(n.getDate()-1);
-    if(d.toDateString()===n.toDateString())return 'today';
     if(d.toDateString()===y.toDateString())return 'yesterday';
     return d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
   }
-  function body(t,meta){
+  /* Date line only shows for tasks that are not from today */
+  function meta(label,ts){return ts&&!isToday(ts)?label+' '+fmt(ts):''}
+
+  function body(t,note,editable){
     var w=el('span','t');
     if(editing===t.id){
       var inp=el('input','edit');inp.type='text';inp.value=t.text;inp.setAttribute('aria-label','Edit task');
@@ -217,49 +216,61 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
       });
       inp.addEventListener('blur',function(){finish(true)});
       w.appendChild(inp);focusEl=inp;
+    } else if(editable){
+      w.appendChild(btn('txt',t.text,'Edit: '+t.text,function(){editing=t.id;render()}));
     } else {
       w.appendChild(el('span','txt',t.text));
     }
-    w.appendChild(el('small','date',meta));
+    if(note)w.appendChild(el('small','date',note));
     return w;
   }
 
+  function grip(){
+    var g=el('span','grip');
+    g.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    g.title='Drag to move';
+    g.setAttribute('aria-hidden','true');
+    return g;
+  }
+  function todayRow(t){
+    var li=el('li','today');li.dataset.id=t.id;li.appendChild(grip());
+    li.appendChild(btn('check','','Mark done: '+t.text,function(){move(t.id,'done')}));
+    li.appendChild(body(t,meta('Added',t.created),true));
+    li.appendChild(btn('ghost','Back','Send back to inbox: '+t.text,function(){move(t.id,'inbox')}));
+    return li;
+  }
+  function inboxRow(t){
+    var li=el('li');li.dataset.id=t.id;li.appendChild(grip());
+    li.appendChild(body(t,meta('Added',t.created),true));
+    li.appendChild(btn('pill','Today','Move to Today: '+t.text,function(){move(t.id,'today')}));
+    li.appendChild(btn('ghost','×','Delete: '+t.text,function(){del(t.id)}));
+    return li;
+  }
+  function doneRow(t){
+    var li=el('li','donei');li.dataset.id=t.id;li.appendChild(grip());
+    li.appendChild(btn('check on','✓','Mark not done: '+t.text,function(){restore(t.id)}));
+    li.appendChild(body(t,meta('Done',t.doneAt),false));
+    li.appendChild(btn('ghost','×','Delete: '+t.text,function(){del(t.id)}));
+    return li;
+  }
+
   function render(){
-    var tl=$('#today'),il=$('#inbox');tl.innerHTML='';il.innerHTML='';
+    var tl=$('#today'),il=$('#inbox'),dl=$('#donelist');
+    tl.innerHTML='';il.innerHTML='';dl.innerHTML='';
+
     var td=tasks.filter(function(x){return x.status==='today'});
-    for(var i=0;i<MAX;i++){
-      var li;
-      if(td[i]){
-        var t=td[i];li=el('li','today');li.dataset.id=t.id;li.appendChild(grip());
-        li.appendChild(btn('check','', 'Mark done: '+t.text, (function(id){return function(){move(id,'done')}})(t.id)));
-        li.appendChild(body(t,'Added '+fmt(t.created)+(t.edited?' · edited '+fmt(t.edited):'')));
-        li.appendChild(btn('ghost','✎','Edit: '+t.text,(function(id){return function(){editing=id;render()}})(t.id)));
-        li.appendChild(btn('ghost','Back','Send back to inbox: '+t.text,(function(id){return function(){move(id,'inbox')}})(t.id)));
-      } else { li=el('li','slot','Open slot'); }
-      tl.appendChild(li);
-    }
+    for(var i=0;i<MAX;i++){tl.appendChild(td[i]?todayRow(td[i]):el('li','slot','Open slot'))}
+
     var ib=tasks.filter(function(x){return x.status==='inbox'});
-    if(!ib.length){var li2=el('li','empty','');li2.style.cssText='border:0;background:none;padding:8px 2px;min-height:0';li2.textContent='Nothing waiting. Capture the next thought above.';il.appendChild(li2)}
-    ib.forEach(function(t){
-      var li=el('li');li.dataset.id=t.id;li.appendChild(grip());
-      li.appendChild(body(t,'Added '+fmt(t.created)+(t.edited?' · edited '+fmt(t.edited):'')));
-      li.appendChild(btn('ghost','✎','Edit: '+t.text,function(){editing=t.id;render()}));
-      li.appendChild(btn('pill','Today','Move to Today: '+t.text,function(){move(t.id,'today')}));
-      li.appendChild(btn('ghost','×','Delete: '+t.text,function(){del(t.id)}));
-      il.appendChild(li);
-    });
-    var dl=$('#donelist');dl.innerHTML='';
+    $('#inboxcount').textContent=ib.length;
+    if(!ib.length)il.appendChild(el('li','empty','Nothing waiting. Capture the next thought above.'));
+    ib.forEach(function(t){il.appendChild(inboxRow(t))});
+
     var done=tasks.filter(function(x){return x.status==='done'}).sort(function(a,b){return (b.doneAt||0)-(a.doneAt||0)});
-    var n=done.filter(function(x){return today(x.doneAt)}).length;
-    $('#done').textContent=done.length?('Finished today: '+n+'. All time: '+done.length+'. Tap ✓ or drag ⋮⋮ to bring one back.'):'Nothing finished yet. Completed tasks show up here.';
-    done.forEach(function(t){
-      var li=el('li','donei');li.dataset.id=t.id;li.appendChild(grip());
-      li.appendChild(btn('check on','✓','Mark not done: '+t.text,function(){restore(t.id)}));
-      li.appendChild(body(t,'Done '+fmt(t.doneAt)));
-      li.appendChild(btn('ghost','×','Delete: '+t.text,function(){del(t.id)}));
-      dl.appendChild(li);
-    });
-    $('#clear').hidden=!done.length;
+    done.forEach(function(t){dl.appendChild(doneRow(t))});
+    $('#donecount').textContent=done.length;
+    $('#donebox').hidden=!done.length;
+
     if(focusEl){var f=focusEl;focusEl=null;f.focus();f.select()}
   }
 
@@ -284,7 +295,7 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
     });
   }
 
-  /* ---- Drag and drop (mouse and touch) ---- */
+  /* ---- Drag and drop (mouse and pen drag at once; touch needs a short press and hold) ---- */
   function placeTask(id,zone,beforeId){
     var t=find(id); if(!t)return false;
     if(zone==='done'){
@@ -307,44 +318,60 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
     return true;
   }
 
-  var drag=null, scrollT=null;
+  var drag=null, scrollT=null, pressT=null;
   window.addEventListener('blur',function(){endDrag()});
-  function grip(){
-    var g=el('span','grip','⋮⋮');
-    g.setAttribute('aria-hidden','true');g.title='Drag to move';
-    g.addEventListener('pointerdown',startDrag);
-    return g;
-  }
-  function startDrag(e){
-    if(editing||e.isPrimary===false||(e.button!=null&&e.button!==0))return;
-    var li=e.currentTarget.closest('li[data-id]'); if(!li)return;
-    e.preventDefault();
-    endDrag();
-    var r=li.getBoundingClientRect();
-    drag={id:li.dataset.id,li:li,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,offX:e.clientX-r.left,offY:e.clientY-r.top,w:r.width,ghost:null,zone:null,before:null};
-    if(e.currentTarget.setPointerCapture){try{e.currentTarget.setPointerCapture(e.pointerId)}catch(x){}}
+  document.addEventListener('contextmenu',function(e){if(drag&&drag.touch)e.preventDefault()});
+  document.addEventListener('touchmove',function(e){if(drag&&drag.ghost)e.preventDefault()},{passive:false});
+  document.addEventListener('pointerdown',onDown);
+
+  function onDown(e){
+    if(drag||editing)return;
+    if(e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0))return;
+    if(!e.target.closest||e.target.closest('input'))return;
+    var li=e.target.closest('li[data-id]'); if(!li)return;
+    drag={id:li.dataset.id,li:li,touch:e.pointerType==='touch',x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,offX:0,offY:0,ghost:null,zone:null,before:null};
     document.addEventListener('pointermove',onMove);
     document.addEventListener('pointerup',onUp);
     document.addEventListener('pointercancel',endDrag);
     document.addEventListener('keydown',onKey);
+    if(drag.touch){
+      if(e.target.closest('.grip')){
+        e.preventDefault();
+        try{e.target.setPointerCapture(e.pointerId)}catch(x){}
+        beginDrag();
+      } else pressT=setTimeout(function(){pressT=null;beginDrag()},300);
+    }
+  }
+  function beginDrag(){
+    var d=drag; if(!d||d.ghost)return;
+    var r=d.li.getBoundingClientRect();
+    d.offX=d.x-r.left;d.offY=d.y-r.top;
+    var g=d.li.cloneNode(true);
+    g.removeAttribute('data-id');g.classList.add('dragghost');g.style.width=r.width+'px';
+    document.body.appendChild(g);
+    d.ghost=g;d.li.classList.add('lifted');document.body.classList.add('dragging');
+    try{window.getSelection().removeAllRanges()}catch(x){}
+    if(navigator.vibrate){try{navigator.vibrate(12)}catch(x){}}
+    scrollT=setInterval(autoScroll,16);
+    moveGhost();updateTarget();
+  }
+  function moveGhost(){
+    drag.ghost.style.left=(drag.x-drag.offX)+'px';
+    drag.ghost.style.top=(drag.y-drag.offY)+'px';
   }
   function onMove(e){
     if(!drag)return;
     drag.x=e.clientX;drag.y=e.clientY;
     if(!drag.ghost){
-      if(Math.abs(e.clientX-drag.x0)+Math.abs(e.clientY-drag.y0)<6)return;
-      var g=drag.li.cloneNode(true);
-      g.removeAttribute('data-id');g.classList.add('dragghost');g.style.width=drag.w+'px';
-      document.body.appendChild(g);
-      drag.ghost=g;drag.li.classList.add('lifted');document.body.classList.add('dragging');
-      scrollT=setInterval(autoScroll,16);
+      var moved=Math.abs(drag.x-drag.x0)+Math.abs(drag.y-drag.y0);
+      if(drag.touch){if(moved>8)endDrag();return}  /* finger moved first: it is a scroll, not a drag */
+      if(moved<6)return;
+      beginDrag();return;
     }
-    drag.ghost.style.left=(e.clientX-drag.offX)+'px';
-    drag.ghost.style.top=(e.clientY-drag.offY)+'px';
-    updateTarget();
+    moveGhost();updateTarget();
   }
   function autoScroll(){
-    if(!drag)return;
+    if(!drag||!drag.ghost)return;
     var h=window.innerHeight;
     if(drag.y<80)window.scrollBy(0,-14);else if(drag.y>h-80)window.scrollBy(0,14);
     updateTarget();
@@ -355,13 +382,13 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
   function updateTarget(){
     clearMarks();
     drag.zone=null;drag.before=null;
-    var zs=document.querySelectorAll('ul[data-zone]'),x=drag.x,y=drag.y;
+    var zs=[['today',$('#today')],['inbox',$('#inbox')],['done',$('#donebox')]],x=drag.x,y=drag.y;
     for(var i=0;i<zs.length;i++){
-      var r=zs[i].getBoundingClientRect();
+      var box=zs[i][1],r=box.getBoundingClientRect();
       if(y>=r.top-24&&y<=r.bottom+24&&x>=r.left-24&&x<=r.right+24){
-        drag.zone=zs[i].dataset.zone;zs[i].classList.add('dropping');
+        drag.zone=zs[i][0];box.classList.add('dropping');
         if(drag.zone!=='done'){
-          var items=[].slice.call(zs[i].querySelectorAll('li[data-id]')).filter(function(n){return n!==drag.li});
+          var items=[].slice.call(box.querySelectorAll('li[data-id]')).filter(function(n){return n!==drag.li});
           var before=null;
           for(var k=0;k<items.length;k++){
             var b=items[k].getBoundingClientRect();
@@ -374,16 +401,22 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
       }
     }
   }
+  function swallow(e){e.stopPropagation();e.preventDefault()}
   function onUp(){
     if(!drag)return;
-    var d=drag,ok=false;
-    try{if(d.ghost&&d.zone)ok=placeTask(d.id,d.zone,d.before)}catch(err){ok=false}
+    var d=drag,ok=false,dragged=!!d.ghost;
+    try{if(dragged&&d.zone)ok=placeTask(d.id,d.zone,d.before)}catch(err){ok=false}
     endDrag();
+    if(dragged){  /* the click that follows a drag must not press a button */
+      document.addEventListener('click',swallow,true);
+      setTimeout(function(){document.removeEventListener('click',swallow,true)},60);
+    }
     if(ok){save();render();if(d.zone==='done')toast('Marked done')}
   }
   function onKey(e){if(e.key==='Escape')endDrag()}
   function endDrag(){
     if(!drag)return;
+    clearTimeout(pressT);pressT=null;
     clearInterval(scrollT);scrollT=null;
     if(drag.ghost)drag.ghost.remove();
     document.querySelectorAll('.dragghost').forEach(function(n){n.remove()});
@@ -397,7 +430,7 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
     drag=null;
   }
 
-  /* ---- Export ---- */
+  /* ---- Export (CSV) ---- */
   function stamp(ts){if(!ts)return '';var d=new Date(ts);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
   function download(name,type,data){
     var b=new Blob([data],{type:type}),u=URL.createObjectURL(b),a=document.createElement('a');
@@ -407,53 +440,14 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
   function cell(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
   var ORDER={today:0,inbox:1,done:2}, LABEL={today:'Today',inbox:'Inbox',done:'Done'};
 
-  function exportCsv(){
+  $('#csv').addEventListener('click',function(){
     if(!tasks.length){toast('Nothing to download yet.');return}
     var rows=[['Status','Task','Added','Edited','Done']];
     tasks.slice().sort(function(a,b){return ORDER[a.status]-ORDER[b.status]}).forEach(function(t){
       rows.push([LABEL[t.status],t.text,stamp(t.created),stamp(t.edited),stamp(t.doneAt)]);
     });
     download('catch-tasks.csv','text/csv;charset=utf-8','\ufeff'+rows.map(function(r){return r.map(cell).join(',')}).join('\r\n'));
-  }
-
-  function buildPdf(){
-    var J=window.jspdf&&window.jspdf.jsPDF;
-    if(!J){toast('Could not load the PDF tool. Try CSV.');return}
-    var d=new J({unit:'pt',format:'letter'}),W=d.internal.pageSize.getWidth(),H=d.internal.pageSize.getHeight(),m=54,y=m,w=W-2*m;
-    var clean=function(s){return String(s).replace(/[^\x20-\x7E\u00A0-\u00FF\u2018\u2019\u201C\u201D\u2013\u2014\u2022\u2026]/g,'?')};
-    var need=function(h){if(y+h>H-m){d.addPage();y=m}};
-    d.setFont('helvetica','bold');d.setFontSize(20);d.setTextColor(20);d.text('Catch: my tasks',m,y);y+=22;
-    d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(110);d.text('Exported '+stamp(Date.now()),m,y);y+=26;
-    ['today','inbox','done'].forEach(function(s){
-      var list=tasks.filter(function(t){return t.status===s});
-      need(44);d.setFont('helvetica','bold');d.setFontSize(14);d.setTextColor(20);d.text(LABEL[s]+' ('+list.length+')',m,y);y+=18;
-      if(!list.length){d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(110);d.text('None',m,y);y+=20}
-      list.forEach(function(t){
-        var lines=d.splitTextToSize(clean(t.text),w-18);
-        need(lines.length*14+20);
-        d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(20);d.setLineWidth(.6);
-        d.rect(m,y-9,9,9);
-        if(s==='done'){d.line(m+1.5,y-4,m+4,y-1.5);d.line(m+4,y-1.5,m+8,y-8)}
-        d.text(lines,m+18,y);y+=lines.length*14;
-        var meta='Added '+stamp(t.created)+(t.edited?'  |  Edited '+stamp(t.edited):'')+(t.doneAt?'  |  Done '+stamp(t.doneAt):'');
-        d.setFontSize(9);d.setTextColor(120);d.text(meta,m+18,y);y+=18;
-      });
-      y+=10;
-    });
-    d.save('catch-tasks.pdf');
-  }
-  function exportPdf(){
-    if(!tasks.length){toast('Nothing to download yet.');return}
-    if(window.jspdf){buildPdf();return}
-    toast('Preparing PDF…');
-    var s=document.createElement('script');
-    s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-    s.onload=buildPdf;
-    s.onerror=function(){toast('Could not load the PDF tool. Try CSV.')};
-    document.head.appendChild(s);
-  }
-  $('#csv').addEventListener('click',exportCsv);
-  $('#pdf').addEventListener('click',exportPdf);
+  });
 
   load();render();
 })();
