@@ -95,18 +95,27 @@ body.dragging #donebox[hidden]{display:block}
 .site p{margin:8px 0 0}
 .site a{color:var(--muted);padding:4px 2px}
 .site a:hover{color:var(--ink)}
-.how{margin:0 0 16px}
-.how summary{display:inline-block;cursor:pointer;list-style:none;color:var(--muted);font-size:14px;text-decoration:underline;padding:4px 2px}
-.how summary::-webkit-details-marker{display:none}
-.how summary:hover{color:var(--ink)}
-.how p{text-align:left;font-size:14px;color:var(--muted);margin:10px 0 0}
-.how strong{color:var(--ink)}
-.site .shop{font-size:15px}
-.site .shop a{color:var(--teal);text-decoration:underline}
+.export{margin:32px 0 0;text-align:center;color:var(--muted);font-size:15px}
+.export .link{color:var(--teal)}
+.shop{display:flex;align-items:center;gap:14px;margin-top:32px;padding:16px;border-radius:18px;background:linear-gradient(135deg,var(--sun),color-mix(in srgb,var(--sun) 55%,var(--surface)));color:var(--sun-ink);text-decoration:none;transition:transform .15s}
+.shop:hover{transform:translateY(-2px)}
+.shop .ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--sun-ink);color:var(--sun);display:grid;place-items:center}
+.shop b{display:block;font-size:18px;line-height:1.25}
+.shop .sub{font-size:15px}
+.shop .go2{margin-left:auto;font-weight:700;white-space:nowrap}
+.disc{color:var(--muted);font-size:13px;margin:8px 4px 0;text-align:center}
+.disc a{color:var(--muted)}
+dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(360px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 8px;font-size:20px}
+dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
+.dlgbtn{display:block;width:100%;margin-top:10px;padding:12px;border-radius:12px;border:2px solid var(--teal);background:transparent;color:var(--teal);font-weight:700}
+.dlgbtn.primary{background:var(--teal);color:var(--teal-ink)}
+.dlgcancel{display:block;margin:8px auto 0}
 
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
-@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+@media (prefers-reduced-motion:reduce){#toast,.shop{transition:none}.shop:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -136,20 +145,38 @@ body.dragging #donebox[hidden]{display:block}
     <button class="ghost clear" id="clear" type="button">Clear all done</button>
   </details>
 
-  <footer class="site">
-    <details class="how">
+  <p class="export">Download all items: <button class="link" id="csv" type="button">CSV</button> · <button class="link" id="pdf" type="button">PDF</button><br>Have a CSV? <button class="link" id="upload" type="button">Upload it</button><input type="file" id="file" accept=".csv,text/csv" hidden></p>
+
+  <a class="shop" href="https://www.amazon.com/?tag=10e68e-20" target="_blank" rel="noopener sponsored nofollow">
+    <span class="ico" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </span>
+    <span><b>Need something to finish that to-do?</b><span class="sub">Grab it on Amazon and cross it off.</span></span>
+    <span class="go2" aria-hidden="true">Shop →</span>
+  </a>
+  <p class="disc">As an Amazon Associate we earn from qualifying purchases, at no extra cost to you. <a href="legal.html#disclosure">Learn more</a></p>
+
+  <details class="fold">
       <summary>How Catch works</summary>
       <p><strong>1. Capture.</strong> Write down anything on your mind in one step, by typing or by voice. Tap a task’s text to edit it. Drag a tile to reorder it or move it between lists (on a touch screen, press and hold first).</p>
       <p><strong>2. Choose three.</strong> Pick up to three tasks for Today. The limit keeps your day doable.</p>
       <p><strong>3. Finish and review.</strong> Done tasks stay in a list, and you can download everything as a CSV.</p>
       <p>Catch is the first tool from 1Web1Site, where the goal is less stress and more done. It’s free, needs no account, and is made for anyone who gets overwhelmed by long to-do lists. Your tasks stay in your browser and are never sent to us.</p>
-    </details>
-    <p class="shop"><a href="https://www.amazon.com/?tag=10e68e-20" target="_blank" rel="noopener sponsored nofollow">Need something to finish a to-do? Shop on Amazon →</a></p>
-    <p>As an Amazon Associate we earn from qualifying purchases, at no extra cost to you. <a href="legal.html#disclosure">Learn more</a></p>
-    <nav aria-label="Legal" style="margin-top:8px"><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#contact">Contact</a> · <button class="link" id="csv" type="button">Download CSV</button></nav>
+  </details>
+
+  <footer class="site">
+    <nav aria-label="Legal"><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#contact">Contact</a></nav>
     <p>© 2026 1Web1Site · Less stress. More done.</p>
   </footer>
 </main>
+<dialog id="imp" aria-labelledby="imph">
+  <h3 id="imph">Import tasks</h3>
+  <p id="impnote"></p>
+  <p>Adding skips tasks you already have. Replacing deletes your current tasks first.</p>
+  <button class="dlgbtn primary" id="impadd" type="button">Add to existing</button>
+  <button class="dlgbtn" id="impover" type="button">Replace everything</button>
+  <button class="ghost dlgcancel" id="impno" type="button">Cancel</button>
+</dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -163,7 +190,7 @@ body.dragging #donebox[hidden]{display:block}
   function isToday(t){return new Date(t).toDateString()===new Date().toDateString()}
 
   var tt;
-  function toast(m){var el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('show')},2200)}
+  function toast(m,ms){var el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('show')},ms||2200)}
 
   function add(text){
     text=(text||'').trim(); if(!text)return;
@@ -447,6 +474,130 @@ body.dragging #donebox[hidden]{display:block}
       rows.push([LABEL[t.status],t.text,stamp(t.created),stamp(t.edited),stamp(t.doneAt)]);
     });
     download('catch-tasks.csv','text/csv;charset=utf-8','\ufeff'+rows.map(function(r){return r.map(cell).join(',')}).join('\r\n'));
+  });
+
+  /* ---- Import (CSV): add to existing or replace everything ---- */
+  function parseCsv(text){
+    if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+    var first=text.split(/\r?\n/)[0]||'';
+    var delim=(first.indexOf(',')<0&&first.indexOf(';')>=0)?';':',';
+    var rows=[],row=[],f='',q=false,c;
+    for(var i=0;i<text.length;i++){
+      c=text.charAt(i);
+      if(q){
+        if(c==='"'){if(text.charAt(i+1)==='"'){f+='"';i++}else q=false}
+        else f+=c;
+      } else if(c==='"'&&f===''){q=true}
+      else if(c===delim){row.push(f);f=''}
+      else if(c==='\n'||c==='\r'){
+        if(c==='\r'&&text.charAt(i+1)==='\n')i++;
+        row.push(f);f='';rows.push(row);row=[];
+      } else f+=c;
+    }
+    if(f!==''||row.length){row.push(f);rows.push(row)}
+    return rows.filter(function(r){return r.some(function(x){return x.trim()!==''})});
+  }
+  function unq(v){v=String(v==null?'':v);return /^'[=+\-@\t\r]/.test(v)?v.slice(1):v}
+  function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||'').trim());if(!m)return 0;var d=new Date(+m[1],+m[2]-1,+m[3],12);return isNaN(d.getTime())?0:d.getTime()}
+  function rowsToTasks(rows){
+    if(!rows.length)return [];
+    var head=rows[0].map(function(h){return h.trim().toLowerCase()});
+    var ti=head.indexOf('task'),hasHead=ti>=0;
+    var si=head.indexOf('status'),ai=head.indexOf('added'),ei=head.indexOf('edited'),di=head.indexOf('done');
+    var data=hasHead?rows.slice(1):rows,out=[];
+    data.slice(0,5000).forEach(function(r){
+      var text=unq(hasHead?r[ti]:r[0]).trim().slice(0,1000);
+      if(!text)return;
+      var st=(hasHead&&si>=0?String(r[si]||''):'').trim().toLowerCase();
+      st=st==='today'?'today':st==='done'?'done':'inbox';
+      var t={id:uid(),text:text,status:st,created:(hasHead&&ai>=0?pd(r[ai]):0)||Date.now()};
+      var ed=hasHead&&ei>=0?pd(r[ei]):0;if(ed)t.edited=ed;
+      if(st==='done')t.doneAt=(hasHead&&di>=0?pd(r[di]):0)||Date.now();
+      out.push(t);
+    });
+    return out;
+  }
+  function applyImport(list,mode){
+    var skipped=0,moved=0,seen={},add=[];
+    if(mode==='replace')tasks=[];
+    tasks.forEach(function(t){seen[t.text.trim().toLowerCase()]=1});
+    var room=MAX-count('today');
+    list.forEach(function(t){
+      if(mode==='add'){
+        var k=t.text.toLowerCase();
+        if(seen[k]){skipped++;return}
+        seen[k]=1;
+      }
+      if(t.status==='today'){if(room>0)room--;else{t.status='inbox';moved++}}
+      add.push(t);
+    });
+    tasks=tasks.concat(add);
+    save();render();
+    var msg=(mode==='replace'?'Replaced with ':'Added ')+add.length+(add.length===1?' task':' tasks');
+    if(skipped)msg+=', skipped '+skipped+(skipped===1?' duplicate':' duplicates');
+    if(moved)msg+='. '+moved+' moved to Inbox because Today is full';
+    toast(msg+'.',4500);
+  }
+  var pending=null,dlg=$('#imp'),fileIn=$('#file');
+  function importFile(file){
+    if(!file)return;
+    if(file.size>2000000){toast('That file is too large.');return}
+    var r=new FileReader();
+    r.onload=function(){
+      var list;try{list=rowsToTasks(parseCsv(String(r.result)))}catch(e){list=[]}
+      if(!list.length){toast('No tasks found in that file.');return}
+      if(!tasks.length){applyImport(list,'replace');return}
+      pending=list;
+      var n=function(s){return list.filter(function(t){return t.status===s}).length};
+      $('#impnote').textContent='Found '+list.length+(list.length===1?' task':' tasks')+' ('+n('today')+' Today, '+n('inbox')+' Inbox, '+n('done')+' done). You have '+tasks.length+' now.';
+      dlg.showModal();
+    };
+    r.onerror=function(){toast('Could not read that file.')};
+    r.readAsText(file);
+  }
+  $('#upload').addEventListener('click',function(){fileIn.click()});
+  fileIn.addEventListener('change',function(){importFile(fileIn.files&&fileIn.files[0]);fileIn.value=''});
+  $('#impadd').addEventListener('click',function(){dlg.close();if(pending)applyImport(pending,'add');pending=null});
+  $('#impover').addEventListener('click',function(){dlg.close();if(pending)applyImport(pending,'replace');pending=null});
+  $('#impno').addEventListener('click',function(){dlg.close();pending=null});
+  dlg.addEventListener('close',function(){pending=null});
+
+  /* ---- Export (PDF) ---- */
+  function buildPdf(){
+    var J=window.jspdf&&window.jspdf.jsPDF;
+    if(!J){toast('Could not load the PDF tool. Try CSV.');return}
+    var d=new J({unit:'pt',format:'letter'}),W=d.internal.pageSize.getWidth(),H=d.internal.pageSize.getHeight(),m=54,y=m,w=W-2*m;
+    var clean=function(s){return String(s).replace(/[^\x20-\x7E\u00A0-\u00FF\u2018\u2019\u201C\u201D\u2013\u2014\u2022\u2026]/g,'?')};
+    var need=function(h){if(y+h>H-m){d.addPage();y=m}};
+    d.setFont('helvetica','bold');d.setFontSize(20);d.setTextColor(20);d.text('Catch: my tasks',m,y);y+=22;
+    d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(110);d.text('Exported '+stamp(Date.now()),m,y);y+=26;
+    ['today','inbox','done'].forEach(function(s){
+      var list=tasks.filter(function(t){return t.status===s});
+      need(44);d.setFont('helvetica','bold');d.setFontSize(14);d.setTextColor(20);d.text(LABEL[s]+' ('+list.length+')',m,y);y+=18;
+      if(!list.length){d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(110);d.text('None',m,y);y+=20}
+      list.forEach(function(t){
+        var lines=d.splitTextToSize(clean(t.text),w-18);
+        need(lines.length*14+20);
+        d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(20);d.setLineWidth(.6);
+        d.rect(m,y-9,9,9);
+        if(s==='done'){d.line(m+1.5,y-4,m+4,y-1.5);d.line(m+4,y-1.5,m+8,y-8)}
+        d.text(lines,m+18,y);y+=lines.length*14;
+        var note='Added '+stamp(t.created)+(t.edited?'  |  Edited '+stamp(t.edited):'')+(t.doneAt?'  |  Done '+stamp(t.doneAt):'');
+        d.setFontSize(9);d.setTextColor(120);d.text(note,m+18,y);y+=18;
+      });
+      y+=10;
+    });
+    d.save('catch-tasks.pdf');
+  }
+  $('#pdf').addEventListener('click',function(){
+    if(!tasks.length){toast('Nothing to download yet.');return}
+    if(window.jspdf){buildPdf();return}
+    toast('Preparing PDF…');
+    var s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    s.onload=buildPdf;
+    s.onerror=function(){toast('Could not load the PDF tool. Try CSV.')};
+    document.head.appendChild(s);
   });
 
   load();render();
