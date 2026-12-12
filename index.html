@@ -80,7 +80,12 @@ ul.dropping{outline:2px dashed var(--teal);outline-offset:5px;border-radius:14px
 body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 body.dragging #donelist:empty::after{content:"Drop here to mark done";display:flex;align-items:center;justify-content:center;min-height:56px;color:var(--muted);font-size:15px;border:2px dashed var(--line);border-radius:14px}
 h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
-.about{margin-top:44px}
+.about{margin-top:44px;border-top:1px solid var(--line);padding-top:8px}
+.about summary{cursor:pointer;font-size:18px;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+.about summary::-webkit-details-marker{display:none}
+.about summary::after{content:"+";color:var(--teal);font-size:24px;line-height:1}
+.about[open] summary::after{content:"\2013"}
+.about[open] summary{margin-bottom:6px}
 .about p{color:var(--muted);font-size:16px;margin:0 0 10px}
 .about p strong{color:var(--ink)}
 .site{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px}
@@ -116,6 +121,12 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
   <p class="hint">Everything you’ve captured. Tap Today or drag ⋮⋮ to move a task up.</p>
   <ul id="inbox" data-zone="inbox"></ul>
 
+
+  <h2>Done</h2>
+  <p class="hint" id="done"></p>
+  <ul id="donelist" data-zone="done"></ul>
+  <div class="foot"><span></span><button class="ghost" id="clear" type="button" hidden>Clear all done</button></div>
+
   <a class="shop" href="https://www.amazon.com/?tag=10e68e-20" target="_blank" rel="noopener sponsored nofollow">
     <span class="ico" aria-hidden="true">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -125,20 +136,15 @@ h1.brand{font-size:30px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 6px}
   </a>
   <p class="disc">As an Amazon Associate we earn from qualifying purchases, at no extra cost to you. <a href="legal.html#disclosure">Learn more</a></p>
 
-  <h2>Done</h2>
-  <p class="hint" id="done"></p>
-  <ul id="donelist" data-zone="done"></ul>
-  <div class="foot"><span></span><button class="ghost" id="clear" type="button" hidden>Clear all done</button></div>
-
   <p class="export">Download all items: <button class="link" id="csv" type="button">CSV</button> · <button class="link" id="pdf" type="button">PDF</button></p>
 
-  <section class="about">
-    <h2>How Catch works</h2>
+  <details class="about">
+    <summary>How Catch works</summary>
     <p><strong>1. Capture.</strong> Write down anything on your mind in one step, by typing or by voice.</p>
     <p><strong>2. Choose three.</strong> Pick up to three tasks for Today. The limit keeps your day doable.</p>
     <p><strong>3. Finish and review.</strong> Done tasks stay in a list, and you can download everything as CSV or PDF.</p>
     <p>Catch is the first tool from 1Web1Site, where the goal is less stress and more done. It’s free, needs no account, and is made for anyone who gets overwhelmed by long to-do lists. Your tasks stay in your browser and are never sent to us.</p>
-  </section>
+  </details>
 
   <footer class="site">
     <nav aria-label="Legal"><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#disclosure">Affiliate disclosure</a> · <a href="legal.html#contact">Contact</a></nav>
