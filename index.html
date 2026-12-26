@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Private To-Do List: Pick Three for Today | 1Web1Site</title>
+<title>Private To-Do List, No Sign-Up: Pick Three for Today | 1Web1Site</title>
 <meta name="description" content="1Web1Site Private To-Do is a free to-do list: capture tasks in one step, then pick three for today. No account needed. Your tasks stay in your browser and are never sent to us.">
 <link rel="canonical" href="https://www.1web1site.com/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%230F6B6B'/%3E%3Cg transform='translate(-6 0)'%3E%3Crect x='56' y='26' width='18' height='68' rx='9' fill='%23fff'/%3E%3Cpath d='M61 37L43 51' stroke='%23fff' stroke-width='18' stroke-linecap='round'/%3E%3Ccircle cx='91' cy='85' r='9' fill='%23FFD35C'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="Docs/images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f6b6b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1Web1Site">
 <meta property="og:title" content="1Web1Site Private To-Do: Pick Three for Today">
@@ -118,6 +120,26 @@ dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){#toast,.shop{transition:none}.shop:hover{transform:none}}
+.capture{flex-wrap:wrap;justify-content:flex-end}
+.capture textarea{flex:1 0 100%;width:100%;min-height:96px;max-height:45vh;overflow-y:auto;resize:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:19px;padding:8px}
+.capture textarea:focus{outline:none}
+.go{min-height:44px}
+.note{color:var(--muted);font-size:13px;margin:6px 4px 0}
+.note[hidden]{display:none}
+.txt{white-space:pre-wrap;max-height:10em;overflow-y:auto}
+textarea.edit{display:block;min-height:120px;max-height:50vh;overflow-y:auto;resize:vertical;line-height:1.45;padding:10px}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+li.editing{display:block}
+li.editing>:not(.t){display:none}
+#toast.act{pointer-events:auto}
+#toast button{margin-left:12px;color:inherit}
+@media (max-width:480px){
+li[data-id]{flex-wrap:wrap;row-gap:6px}
+li[data-id] .t{flex-basis:calc(100% - 40px)}
+li.today .t,li.donei .t{flex-basis:calc(100% - 84px)}
+li[data-id]>.pill{margin-left:auto}
+li.today>.ghost{margin-left:auto}
+}
 </style>
 </head>
 <body>
@@ -128,12 +150,13 @@ dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
 
   <label class="cap" for="in">What’s on your mind?</label>
   <div class="capture">
-    <input id="in" type="text" placeholder="Type it before it’s gone" autocomplete="off" enterkeyhint="done" autofocus>
+    <textarea id="in" rows="3" maxlength="10000" placeholder="Type it before it’s gone" autofocus></textarea>
     <button class="mic" id="mic" type="button" aria-label="Capture by voice" hidden>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
     </button>
     <button class="go" id="go" type="button">Capture</button>
   </div>
+  <p class="note" id="micnote" hidden>Voice uses your browser’s speech service, which may receive the audio.</p>
 
   <h2>Today</h2>
   <p class="hint">Three at most. That’s the whole day.</p>
@@ -150,6 +173,8 @@ dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
 
   <p class="export">Download all items: <button class="link" id="csv" type="button">CSV</button> · <button class="link" id="pdf" type="button">PDF</button><br>Have a CSV? <button class="link" id="upload" type="button">Upload it</button><input type="file" id="file" accept=".csv,text/csv" hidden></p>
 
+  <p class="export">Like it? <button class="link" id="share" type="button">Share this to-do list</button></p>
+
   <a class="shop" href="https://www.amazon.com/?tag=10e68e-20" target="_blank" rel="noopener sponsored nofollow">
     <span class="ico" aria-hidden="true">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -161,10 +186,11 @@ dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
 
   <details class="fold">
       <summary>How it works</summary>
-      <p><strong>1. Capture.</strong> Write down anything on your mind in one step, by typing or by voice. Tap a task’s text to edit it. Drag a tile to reorder it or move it between lists (on a touch screen, press and hold first).</p>
+      <p><strong>1. Capture.</strong> Write down anything on your mind in one step, by typing or by voice. On a computer, Enter saves and Shift+Enter starts a new line. On a phone, tap Capture to save. Tap a task’s text to edit it. Drag a tile to reorder it or move it between lists (on a touch screen, press and hold first).</p>
       <p><strong>2. Choose three.</strong> Pick up to three tasks for Today. The limit keeps your day doable.</p>
       <p><strong>3. Finish and review.</strong> Done tasks stay in a list, and you can download everything as a CSV.</p>
       <p>This is the first tool from 1Web1Site, where the goal is less stress and more done. It’s free, needs no account, and is made for anyone who gets overwhelmed by long to-do lists. Your tasks stay in your browser and are never sent to us.</p>
+      <p><strong>Keep it handy:</strong> use your browser’s “Add to Home Screen” or “Install” option. After your first visit it also opens offline.</p>
       <p><strong>Good to know:</strong> because tasks live only in your browser, you won’t see them if you change devices, switch browsers, or clear your browser data or cache. Before you do, download a CSV. Then upload it on the new device, or after the refresh, to bring your tasks back.</p>
   </details>
 
@@ -194,7 +220,9 @@ dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
   function isToday(t){return new Date(t).toDateString()===new Date().toDateString()}
 
   var tt;
-  function toast(m,ms){var el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('show')},ms||2200)}
+  function toast(m,ms,undo){var el=$('#toast');el.textContent=m;el.classList.toggle('act',!!undo);
+    if(undo){var u=document.createElement('button');u.type='button';u.className='link';u.textContent='Undo';u.onclick=function(){undo();toast('Restored')};el.appendChild(u)}
+    el.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('show','act');el.textContent=''},ms||2200)}
 
   function add(text){
     text=(text||'').trim(); if(!text)return;
@@ -216,12 +244,18 @@ dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
     save();render();
     toast(room?'Moved back to Today':'Today is full. Moved back to Inbox.');
   }
-  function del(id){tasks=tasks.filter(function(x){return x.id!==id});save();render()}
+  function del(id){
+    var i=tasks.findIndex(function(x){return x.id===id});if(i<0)return;
+    var t=tasks.splice(i,1)[0];save();render();
+    toast('Deleted',6000,function(){if(t.status==='today'&&count('today')>=MAX)t.status='inbox';tasks.splice(i,0,t);save();render()});
+  }
 
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   function btn(cls,txt,label,fn){var b=el('button',cls,txt);b.type='button';if(label)b.setAttribute('aria-label',label);b.addEventListener('click',fn);return b}
 
   var editing=null, focusEl=null;
+  var touch=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+  function grow(a){a.style.height='auto';a.style.height=(a.scrollHeight+4)+'px'}
   function fmt(ts){
     var d=new Date(ts),n=new Date(),y=new Date(n);y.setDate(n.getDate()-1);
     if(d.toDateString()===y.toDateString())return 'yesterday';
@@ -233,7 +267,7 @@ dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
   function body(t,note,editable){
     var w=el('span','t');
     if(editing===t.id){
-      var inp=el('input','edit');inp.type='text';inp.value=t.text;inp.setAttribute('aria-label','Edit task');
+      var inp=el('textarea','edit');inp.value=t.text;inp.maxLength=Math.max(10000,t.text.length);inp.setAttribute('aria-label','Edit task');
       var fin=false;
       var finish=function(ok){
         if(fin)return;fin=true;
@@ -241,12 +275,16 @@ dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
         if(ok&&v&&v!==t.text){t.text=v;t.edited=Date.now();save()}
         render();
       };
+      var acts=el('span','actions');
+      var sv=btn('pill','Save','',function(){finish(true)}), cx=btn('ghost','Cancel','',function(){finish(false)});
+      [cx,sv].forEach(function(x){x.addEventListener('mousedown',function(e){e.preventDefault()});acts.appendChild(x)});
+      inp.addEventListener('input',function(){grow(inp)});
       inp.addEventListener('keydown',function(e){
-        if(e.key==='Enter'){e.preventDefault();finish(true)}
+        if(e.key==='Enter'&&!e.shiftKey&&!touch&&!e.isComposing){e.preventDefault();finish(true)}
         else if(e.key==='Escape'){finish(false)}
       });
-      inp.addEventListener('blur',function(){finish(true)});
-      w.appendChild(inp);focusEl=inp;
+      inp.addEventListener('blur',function(e){if(!acts.contains(e.relatedTarget))finish(true)});
+      w.appendChild(inp);w.appendChild(acts);focusEl=inp;
     } else if(editable){
       w.appendChild(btn('txt',t.text,'Edit: '+t.text,function(){editing=t.id;render()}));
     } else {
@@ -302,18 +340,22 @@ dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
     $('#donecount').textContent=done.length;
     $('#donebox').hidden=!done.length;
 
-    if(focusEl){var f=focusEl;focusEl=null;f.focus();f.select()}
+    if(focusEl){var f=focusEl;focusEl=null;f.closest('li').classList.add('editing');grow(f);f.focus({preventScroll:true});f.setSelectionRange(f.value.length,f.value.length);f.closest('li').scrollIntoView({block:'nearest'})}
   }
 
   var input=$('#in');
-  function submit(){add(input.value);input.value='';input.focus()}
+  function submit(){add(input.value);input.value='';draft();grow(input);input.focus()}
+  function draft(){try{localStorage.setItem(KEY+'.draft',input.value)}catch(e){}}
+  try{input.value=localStorage.getItem(KEY+'.draft')||''}catch(e){}
+  grow(input);
+  input.addEventListener('input',function(){grow(input);draft()});
   $('#go').addEventListener('click',submit);
-  input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submit()}});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!touch&&!e.isComposing){e.preventDefault();submit()}});
   $('#clear').addEventListener('click',function(){tasks=tasks.filter(function(x){return x.status!=='done'});save();render()});
 
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition, mic=$('#mic');
   if(SR){
-    mic.hidden=false;
+    mic.hidden=false;$('#micnote').hidden=false;
     mic.addEventListener('click',function(){
       try{
         var r=new SR();r.lang=navigator.language||'en-US';r.interimResults=false;
@@ -358,7 +400,7 @@ dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
   function onDown(e){
     if(drag||editing)return;
     if(e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0))return;
-    if(!e.target.closest||e.target.closest('input'))return;
+    if(!e.target.closest||e.target.closest('input,textarea'))return;
     var li=e.target.closest('li[data-id]'); if(!li)return;
     drag={id:li.dataset.id,li:li,touch:e.pointerType==='touch',x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,offX:0,offY:0,ghost:null,zone:null,before:null};
     document.addEventListener('pointermove',onMove);
@@ -510,7 +552,7 @@ dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
     var si=head.indexOf('status'),ai=head.indexOf('added'),ei=head.indexOf('edited'),di=head.indexOf('done');
     var data=hasHead?rows.slice(1):rows,out=[];
     data.slice(0,5000).forEach(function(r){
-      var text=unq(hasHead?r[ti]:r[0]).trim().slice(0,1000);
+      var text=unq(hasHead?r[ti]:r[0]).trim().slice(0,10000);
       if(!text)return;
       var st=(hasHead&&si>=0?String(r[si]||''):'').trim().toLowerCase();
       st=st==='today'?'today':st==='done'?'done':'inbox';
@@ -581,11 +623,11 @@ dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
       if(!list.length){d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(110);d.text('None',m,y);y+=20}
       list.forEach(function(t){
         var lines=d.splitTextToSize(clean(t.text),w-18);
-        need(lines.length*14+20);
+        need(Math.min(lines.length*14+20,H-2*m));
         d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(20);d.setLineWidth(.6);
         d.rect(m,y-9,9,9);
         if(s==='done'){d.line(m+1.5,y-4,m+4,y-1.5);d.line(m+4,y-1.5,m+8,y-8)}
-        d.text(lines,m+18,y);y+=lines.length*14;
+        lines.forEach(function(line){need(14);d.setFontSize(11);d.setTextColor(20);d.text(line,m+18,y);y+=14});
         var note='Added '+stamp(t.created)+(t.edited?'  |  Edited '+stamp(t.edited):'')+(t.doneAt?'  |  Done '+stamp(t.doneAt):'');
         d.setFontSize(9);d.setTextColor(120);d.text(note,m+18,y);y+=18;
       });
@@ -603,6 +645,13 @@ dialog p{margin:0 0 8px;color:var(--muted);font-size:15px}
     s.onerror=function(){toast('Could not load the PDF tool. Try CSV.')};
     document.head.appendChild(s);
   });
+
+  $('#share').addEventListener('click',function(){
+    var u='https://www.1web1site.com/';
+    if(navigator.share){navigator.share({title:'1Web1Site Private To-Do',text:'A free to-do list with no sign-up.',url:u}).catch(function(){});return}
+    if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast('Link copied')},function(){toast(u,6000)})}else toast(u,6000);
+  });
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 
   load();render();
 })();
