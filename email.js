@@ -36,8 +36,16 @@
     if(!file)return;
     var to=input.value.trim(), f=file;
     function fallback(){
-      save(f);msg.textContent='Downloaded '+f.name+'. Attach it to the email that opens, then press send.';
-      location.href='mailto:'+encodeURIComponent(to).replace('%40','@')+'?subject='+encodeURIComponent('My '+f.name)+'&body='+encodeURIComponent('Attach '+f.name+' from your Downloads before sending.');
+      save(f);
+      var t=encodeURIComponent(to), su=encodeURIComponent('My '+f.name), bo=encodeURIComponent('Attached: '+f.name);
+      msg.textContent=f.name+' is in your Downloads. Open your email below, attach it and send.';
+      [['Gmail','https://mail.google.com/mail/?view=cm&fs=1&to='+t+'&su='+su+'&body='+bo],
+       ['Outlook.com','https://outlook.live.com/mail/0/deeplink/compose?to='+t+'&subject='+su+'&body='+bo],
+       ['Mail app','mailto:'+t.replace('%40','@')+'?subject='+su+'&body='+bo]].forEach(function(l){
+        var k=document.createElement('a');k.textContent='Open '+l[0];k.href=l[1];
+        if(l[0]!=='Mail app'){k.target='_blank';k.rel='noopener'}
+        k.style.cssText='display:inline-block;margin:8px 12px 0 0;color:inherit;font-weight:700';msg.appendChild(k);
+      });
     }
     var touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
     if(touch&&navigator.canShare&&navigator.canShare({files:[f]})){

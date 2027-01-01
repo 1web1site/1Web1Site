@@ -1,4 +1,4 @@
-var C='todo-v1',FILES=['./','index.html','legal.html','diary.html','email.js','manifest.webmanifest','Docs/images/icon-192.png','Docs/images/icon-512.png','Docs/images/apple-touch-icon.png'];
+var C='todo-v2',FILES=['./','index.html','legal.html','diary.html','email.js','manifest.webmanifest','Docs/images/icon-192.png','Docs/images/icon-512.png','Docs/images/apple-touch-icon.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return Promise.all(FILES.map(function(f){return c.add(f).catch(function(){})}))}));self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});
 /* network first, so updates show up; saved copy when offline */
