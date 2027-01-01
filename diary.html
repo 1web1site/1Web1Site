@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dayleaf: Free Private Daily Diary, No Sign-Up | 1Web1Site</title>
+<meta name="description" content="A two-minute daily diary that stays in your own browser. No account, no tracking.">
+<link rel="canonical" href="https://www.1web1site.com/diary.html">
+<link rel="apple-touch-icon" href="Docs/images/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f6b6b">
+<style>
+:root{--bg:#edf1f4;--surface:#fff;--ink:#16222e;--muted:#566676;--line:#c5d0d9;--teal:#0f6b6b;--on:#fff;--sun:#ffd35c}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a22;--surface:#18252f;--ink:#e8eef2;--muted:#9aaab8;--line:#2d3f4c;--teal:#4fd1c5;--on:#0f1a22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 ui-rounded,"SF Pro Rounded","Avenir Next",Nunito,system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 14px 72px}
+h1{margin:8px 0 0;font-size:30px}h2{font-size:20px;margin:28px 0 8px}
+a{color:var(--teal)}
+p{margin:4px 0 12px}
+.muted{color:var(--muted);font-size:14px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 14px}
+button.main{background:var(--teal);border-color:var(--teal);color:var(--on);font-weight:700}
+input,textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:54px;max-height:45vh;overflow-y:auto;resize:none}
+label{display:block;font-weight:700;margin:16px 0 4px}
+.row{display:flex;gap:8px;align-items:center}.row input{flex:1;min-width:0}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.moods button{padding:4px 0;font-size:24px;line-height:1.2}
+.moods small{display:block;font-size:12px}
+.moods [aria-pressed=true]{border:3px solid var(--teal);background:var(--sun);color:#16222e}
+article{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+article h3{margin:0;font-size:17px}
+article p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 14px;white-space:nowrap}
+#toast[hidden]{display:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html">← To-do list</a>
+  <h1>Dayleaf</h1>
+  <p class="muted">One page a day, two minutes. Fill in any box; skip the rest.</p>
+
+  <div class="row">
+    <button id="prev" aria-label="Previous day">‹</button>
+    <input id="date" type="date" aria-label="Diary date">
+    <button id="next" aria-label="Next day">›</button>
+    <button id="today">Today</button>
+  </div>
+  <label id="ml">How was today?</label>
+  <div class="moods" id="moods" role="group" aria-labelledby="ml"></div>
+  <div id="fields"></div>
+  <p class="muted" id="status" role="status"></p>
+  <button class="main" id="done">Done for the day</button>
+
+  <h2 id="count">Past pages</h2>
+  <input id="find" type="search" placeholder="Search your diary" aria-label="Search your diary">
+  <div id="list" style="margin-top:10px"></div>
+
+  <h2>Backup</h2>
+  <p class="muted">Your diary is saved only in this browser. Clearing site data deletes it, and anyone using this browser can read it. Download a backup now and then.</p>
+  <div class="row"><button id="down" data-export="csv">Download CSV</button><button id="pdf" data-export="pdf">Download PDF</button></div>
+  <p><button id="up">Restore from CSV</button></p>
+  <div id="mail"></div>
+  <input id="file" type="file" accept=".csv" hidden>
+  <p class="muted" style="margin-top:24px"><a href="legal.html">Privacy and terms</a> · 1Web1Site</p>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+(function(){
+  var KEY='dayleaf.v1', $=function(s){return document.querySelector(s)};
+  var F=[['good','What made you smile or feel grateful?'],['new','One new thing I tried or learned'],['kind','Kindness I gave or received'],['hard','What didn’t go well, and what I’d try next time'],['next','Top thing for tomorrow'],['more','Anything else']];
+  var M=[['1','😞','Rough'],['2','😕','Meh'],['3','🙂','Okay'],['4','😄','Good'],['5','🤩','Great']];
+  var data={}, ok=true, date, tt;
+  function load(){try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{};ok=true}catch(e){ok=false;$('#status').textContent='Saved pages can’t be read, so nothing will be saved.'}}
+  function save(){if(!ok)return false;try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){$('#status').textContent='Couldn’t save. Browser storage is full or blocked.';return false}}
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function parse(s){var p=s.split('-');return new Date(p[0],p[1]-1,p[2])}
+  function nice(s){return parse(s).toLocaleDateString(undefined,{weekday:'short',year:'numeric',month:'short',day:'numeric'})}
+  function el(t,text){var e=document.createElement(t);if(text)e.textContent=text;return e}
+  function grow(a){a.style.height='auto';a.style.height=(a.scrollHeight+2)+'px'}
+  function toast(m,undo){var t=$('#toast');t.textContent=m+' ';if(undo){var b=el('button','Undo');b.onclick=function(){undo();t.hidden=true};t.appendChild(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},undo?7000:2200)}
+  function mood(v){[].forEach.call($('#moods').children,function(b){b.setAttribute('aria-pressed',b.value===v)})}
+  function current(){var e={},p=$('#moods [aria-pressed=true]');if(p)e.mood=p.value;F.forEach(function(f){var v=$('#f-'+f[0]).value;if(v.trim())e[f[0]]=v});return e}
+  function keep(){var e=current();if(Object.keys(e).length)data[date]=e;else delete data[date];$('#status').textContent=save()?'Saved automatically':$('#status').textContent;list()}
+  function show(d){
+    var max=iso(new Date());if(!d||d>max)d=max;date=d;
+    $('#date').value=d;$('#date').max=max;$('#next').disabled=d===max;
+    var e=data[d]||{};mood(e.mood);
+    F.forEach(function(f){var a=$('#f-'+f[0]);a.value=e[f[0]]||'';grow(a)});
+    if(ok)$('#status').textContent=data[d]?'Editing a saved page':'';
+  }
+  function shift(n){var d=parse(date);d.setDate(d.getDate()+n);show(iso(d))}
+  function list(){
+    var q=$('#find').value.toLowerCase(), box=$('#list'), keys=Object.keys(data).sort().reverse();
+    $('#count').textContent='Past pages ('+keys.length+')';box.textContent='';
+    keys.filter(function(k){return !q||(nice(k)+' '+F.map(function(f){return data[k][f[0]]||''}).join(' ')).toLowerCase().indexOf(q)>-1}).forEach(function(k){
+      var e=data[k], a=el('article'), m=M.filter(function(x){return x[0]===e.mood})[0];
+      a.appendChild(el('h3',nice(k)+(m?' '+m[1]:'')));
+      var d=el('details');d.appendChild(el('summary','Read'));
+      F.forEach(function(f){if(e[f[0]]){var p=el('p');p.appendChild(el('strong',f[1]+'\n'));p.appendChild(document.createTextNode(e[f[0]]));d.appendChild(p)}});
+      a.appendChild(d);
+      var r=el('div');r.className='row';
+      var ed=el('button','Edit'), del=el('button','Delete');
+      ed.onclick=function(){show(k);window.scrollTo(0,0)};
+      del.onclick=function(){delete data[k];save();if(k===date)show(k);list();toast('Page deleted',function(){data[k]=e;save();show(date);list()})};
+      r.appendChild(ed);r.appendChild(del);a.appendChild(r);box.appendChild(a);
+    });
+    if(!box.children.length)box.appendChild(el('p',q?'No pages match.':'Your saved days will appear here.'));
+  }
+  M.forEach(function(m){var b=el('button',m[1]);b.type='button';b.value=m[0];b.appendChild(el('small',m[2]));b.onclick=function(){mood(b.getAttribute('aria-pressed')==='true'?'':m[0]);keep()};$('#moods').appendChild(b)});
+  F.forEach(function(f){var l=el('label',f[1]),a=el('textarea');l.htmlFor=a.id='f-'+f[0];a.rows=f[0]==='more'?3:1;a.maxLength=10000;a.oninput=function(){grow(a);keep()};$('#fields').appendChild(l);$('#fields').appendChild(a)});
+  $('#date').onchange=function(){show(this.value)};
+  $('#prev').onclick=function(){shift(-1)};$('#next').onclick=function(){shift(1)};$('#today').onclick=function(){show()};
+  $('#done').onclick=function(){if(!data[date]){toast('Nothing written yet');return}if(save())toast('Saved. Good night.');document.activeElement.blur()};
+  $('#find').oninput=list;
+  var COLS=['date','mood'].concat(F.map(function(f){return f[0]}));
+  function out(name,type,body){
+    if(window.Mailer&&Mailer.take(name,type,body))return;
+    var a=el('a');a.href=URL.createObjectURL(new Blob([body],{type:type}));a.download=name;a.click();
+  }
+  function buildPdf(){
+    var d=new window.jspdf.jsPDF({unit:'pt'}),y=50;
+    function write(text,size,bold){d.setFontSize(size);d.setFont('helvetica',bold?'bold':'normal');d.splitTextToSize(text,500).forEach(function(line){if(y>790){d.addPage();y=50}d.text(line,48,y);y+=size+4})}
+    write('Dayleaf diary',18,true);
+    Object.keys(data).sort().forEach(function(k){
+      var e=data[k],m=M.filter(function(x){return x[0]===e.mood})[0];y+=14;
+      write(nice(k)+(m?' - '+m[2]:''),13,true);
+      F.forEach(function(f){if(e[f[0]]){write(f[1],10,true);write(e[f[0]],11)}});
+    });
+    out('dayleaf-'+iso(new Date())+'.pdf','application/pdf',d.output('blob'));
+  }
+  $('#pdf').onclick=function(){
+    if(!Object.keys(data).length){toast('Nothing to export yet');return}
+    if(window.jspdf){buildPdf();return}
+    var s=el('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    s.onload=buildPdf;s.onerror=function(){toast('PDF needs a connection the first time')};document.head.appendChild(s);
+  };
+  $('#down').onclick=function(){
+    if(!Object.keys(data).length){toast('Nothing to export yet');return}
+    var rows=[COLS].concat(Object.keys(data).sort().map(function(k){return COLS.map(function(c){return c==='date'?k:data[k][c]||''})}));
+    var csv=rows.map(function(r){return r.map(function(v){v=String(v);if(/^[=+\-@']/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
+    out('dayleaf-'+iso(new Date())+'.csv','text/csv','\ufeff'+csv);
+  };
+  function read(s){var rows=[],r=[],v='',q=false,i,c;for(i=0;i<s.length;i++){c=s[i];if(q){if(c!=='"')v+=c;else if(s[i+1]==='"'){v+='"';i++}else q=false}else if(c==='"')q=true;else if(c===','){r.push(v);v=''}else if(c==='\n'){r.push(v);rows.push(r);r=[];v=''}else if(c!=='\r')v+=c}r.push(v);rows.push(r);return rows}
+  $('#up').onclick=function(){$('#file').click()};
+  $('#file').onchange=function(){
+    var file=this.files[0];this.value='';if(!file||!ok)return;
+    var fr=new FileReader();fr.onload=function(){
+      var rows=read(fr.result.replace(/^\ufeff/,'')),h=rows.shift();
+      if(h[0]!=='date'||h[1]!=='mood'){toast('Not a Dayleaf backup');return}
+      var got={};rows.forEach(function(r){if(!/^\d{4}-\d\d-\d\d$/.test(r[0]))return;var e={};h.forEach(function(c,i){if(i&&COLS.indexOf(c)>0&&r[i])e[c]=r[i].replace(/^'/,'')});got[r[0]]=e});
+      var same=Object.keys(got).filter(function(k){return data[k]}).length;
+      if(same&&!confirm('Replace '+same+' page(s) with the same date?'))return;
+      Object.assign(data,got);if(save())toast('Restored '+Object.keys(got).length+' page(s)');show(date);list();
+    };fr.readAsText(file);
+  };
+  window.addEventListener('storage',function(e){if(e.key===KEY){load();show(date);list()}});
+  load();show();list();
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+<script src="email.js"></script>
+</body>
+</html>

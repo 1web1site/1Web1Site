@@ -144,6 +144,7 @@ li.today>.ghost{margin-left:auto}
 </head>
 <body>
 <main>
+  <p style="margin:0;text-align:right"><a href="diary.html">Daily diary: Dayleaf →</a></p>
   <h1>1Web1Site Private To-Do</h1>
   <p class="intro">A free to-do list. Capture anything, then pick up to three things for today.</p>
   <p class="priv"><strong>Private by design.</strong> Your tasks are saved only in your browser and never sent to us. No account, no tracking.</p>
@@ -171,7 +172,9 @@ li.today>.ghost{margin-left:auto}
     <button class="ghost clear" id="clear" type="button">Clear all done</button>
   </details>
 
-  <p class="export">Download all items: <button class="link" id="csv" type="button">CSV</button> · <button class="link" id="pdf" type="button">PDF</button><br>Have a CSV? <button class="link" id="upload" type="button">Upload it</button><input type="file" id="file" accept=".csv,text/csv" hidden></p>
+  <p class="export">Download all items: <button class="link" id="csv" data-export="csv" type="button">CSV</button> · <button class="link" id="pdf" data-export="pdf" type="button">PDF</button><br>Have a CSV? <button class="link" id="upload" type="button">Upload it</button><input type="file" id="file" accept=".csv,text/csv" hidden></p>
+
+  <div class="export" id="mail"></div>
 
   <p class="export">Like it? <button class="link" id="share" type="button">Share this to-do list</button></p>
 
@@ -506,6 +509,7 @@ li.today>.ghost{margin-left:auto}
   /* ---- Export (CSV) ---- */
   function stamp(ts){if(!ts)return '';var d=new Date(ts);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
   function download(name,type,data){
+    if(window.Mailer&&Mailer.take(name,type,data))return;
     var b=new Blob([data],{type:type}),u=URL.createObjectURL(b),a=document.createElement('a');
     a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(u)},1000);
@@ -633,7 +637,7 @@ li.today>.ghost{margin-left:auto}
       });
       y+=10;
     });
-    d.save('1web1site-todo.pdf');
+    download('1web1site-todo.pdf','application/pdf',d.output('blob'));
   }
   $('#pdf').addEventListener('click',function(){
     if(!tasks.length){toast('Nothing to download yet.');return}
@@ -656,5 +660,6 @@ li.today>.ghost{margin-left:auto}
   load();render();
 })();
 </script>
+<script src="email.js"></script>
 </body>
 </html>
