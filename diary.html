@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dayleaf: Free Private Daily Diary, No Sign-Up | 1Web1Site</title>
+<title>Lamplight Pages: Free Private Daily Diary, No Sign-Up | 1Web1Site</title>
 <meta name="description" content="A two-minute daily diary that stays in your own browser. No account, no tracking.">
 <link rel="canonical" href="https://www.1web1site.com/diary.html">
 <link rel="apple-touch-icon" href="Docs/images/apple-touch-icon.png">
@@ -47,7 +47,7 @@ h1{color:#fff;background:linear-gradient(130deg,#8f1a5c,#c0266d);border-radius:2
 <body>
 <main>
   <a href="./">← Home</a> · <a href="todo.html">To-do list</a>
-  <h1>Dayleaf</h1>
+  <h1>Lamplight Pages</h1>
   <p class="muted">One page a day, two minutes. Fill in any box; skip the rest.</p>
 
   <div class="row">
@@ -131,13 +131,13 @@ h1{color:#fff;background:linear-gradient(130deg,#8f1a5c,#c0266d);border-radius:2
   function buildPdf(){
     var d=new window.jspdf.jsPDF({unit:'pt'}),y=50;
     function write(text,size,bold){d.setFontSize(size);d.setFont('helvetica',bold?'bold':'normal');d.splitTextToSize(text,500).forEach(function(line){if(y>790){d.addPage();y=50}d.text(line,48,y);y+=size+4})}
-    write('Dayleaf diary',18,true);
+    write('Lamplight Pages diary',18,true);
     Object.keys(data).sort().forEach(function(k){
       var e=data[k],m=M.filter(function(x){return x[0]===e.mood})[0];y+=14;
       write(nice(k)+(m?' - '+m[2]:''),13,true);
       F.forEach(function(f){if(e[f[0]]){write(f[1],10,true);write(e[f[0]],11)}});
     });
-    out('dayleaf-'+iso(new Date())+'.pdf','application/pdf',d.output('blob'));
+    out('lamplight-pages-'+iso(new Date())+'.pdf','application/pdf',d.output('blob'));
   }
   $('#pdf').onclick=function(){
     if(!Object.keys(data).length){toast('Nothing to export yet');return}
@@ -149,7 +149,7 @@ h1{color:#fff;background:linear-gradient(130deg,#8f1a5c,#c0266d);border-radius:2
     if(!Object.keys(data).length){toast('Nothing to export yet');return}
     var rows=[COLS].concat(Object.keys(data).sort().map(function(k){return COLS.map(function(c){return c==='date'?k:data[k][c]||''})}));
     var csv=rows.map(function(r){return r.map(function(v){v=String(v);if(/^[=+\-@']/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
-    out('dayleaf-'+iso(new Date())+'.csv','text/csv','\ufeff'+csv);
+    out('lamplight-pages-'+iso(new Date())+'.csv','text/csv','\ufeff'+csv);
   };
   function read(s){var rows=[],r=[],v='',q=false,i,c;for(i=0;i<s.length;i++){c=s[i];if(q){if(c!=='"')v+=c;else if(s[i+1]==='"'){v+='"';i++}else q=false}else if(c==='"')q=true;else if(c===','){r.push(v);v=''}else if(c==='\n'){r.push(v);rows.push(r);r=[];v=''}else if(c!=='\r')v+=c}r.push(v);rows.push(r);return rows}
   $('#up').onclick=function(){$('#file').click()};
@@ -157,7 +157,7 @@ h1{color:#fff;background:linear-gradient(130deg,#8f1a5c,#c0266d);border-radius:2
     var file=this.files[0];this.value='';if(!file||!ok)return;
     var fr=new FileReader();fr.onload=function(){
       var rows=read(fr.result.replace(/^\ufeff/,'')),h=rows.shift();
-      if(h[0]!=='date'||h[1]!=='mood'){toast('Not a Dayleaf backup');return}
+      if(h[0]!=='date'||h[1]!=='mood'){toast('Not a Lamplight Pages backup');return}
       var got={};rows.forEach(function(r){if(!/^\d{4}-\d\d-\d\d$/.test(r[0]))return;var e={};h.forEach(function(c,i){if(i&&COLS.indexOf(c)>0&&r[i])e[c]=r[i].replace(/^'/,'')});got[r[0]]=e});
       var same=Object.keys(got).filter(function(k){return data[k]}).length;
       if(same&&!confirm('Replace '+same+' page(s) with the same date?'))return;
