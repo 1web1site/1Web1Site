@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%230F6B6B'/%3E%3Cg transform='translate(-6 0)'%3E%3Crect x='56' y='26' width='18' height='68' rx='9' fill='%23fff'/%3E%3Cpath d='M61 37L43 51' stroke='%23fff' stroke-width='18' stroke-linecap='round'/%3E%3Ccircle cx='91' cy='85' r='9' fill='%23FFD35C'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="Docs/images/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0f6b6b">
+<meta name="theme-color" content="#4527b5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="1Web1Site">
 <meta property="og:title" content="1Web1Site Private To-Do: Pick Three for Today">
@@ -140,6 +140,13 @@ li.today .t,li.donei .t{flex-basis:calc(100% - 84px)}
 li[data-id]>.pill{margin-left:auto}
 li.today>.ghost{margin-left:auto}
 }
+</style>
+<style>
+:root,:root:not([data-theme="light"]){--teal:#5b3fd6;--bg:#f6f4ff}
+@media (prefers-color-scheme:dark){:root,:root:not([data-theme="light"]){--teal:#b3a1ff;--bg:#14111f;--teal-ink:#17103f;--on:#17103f}}
+a{color:var(--teal)}
+body{background:radial-gradient(circle at 0 0,#4527b533,transparent 420px),radial-gradient(circle at 100% 30%,#7c4dff2e,transparent 420px),var(--bg)}
+main h1, body h1{color:#fff;background:linear-gradient(130deg,#4527b5,#7c4dff);border-radius:22px;padding:22px 20px;margin:12px 0;box-shadow:0 14px 30px #4527b555;line-height:1.15}
 </style>
 </head>
 <body>
